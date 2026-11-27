@@ -18,11 +18,11 @@ export const NierBorderBand: React.FC<{
 
   return (
     <div
-      className={`relative w-full h-[14px] overflow-hidden flex items-center select-none pointer-events-none text-nier-darker/60 ${className}`}
+      className={`relative w-full h-[20px] overflow-hidden flex items-center select-none pointer-events-none text-nier-darker ${className}`}
       aria-hidden="true"
     >
       {showAnchors && (
-        <span className="w-1.5 h-1.5 bg-nier-darker/70 flex-shrink-0 mr-1" />
+        <span className="w-2 h-2 bg-nier-darker flex-shrink-0 mr-1" />
       )}
 
       {/* SVG repeating micro-pattern */}
@@ -30,51 +30,51 @@ export const NierBorderBand: React.FC<{
         <defs>
           <pattern
             id={patternId}
-            width="28"
-            height="14"
+            width="32"
+            height="20"
             patternUnits="userSpaceOnUse"
           >
             {/* Main centerline */}
             <line
               x1="0"
-              y1={isTop ? "10" : "4"}
-              x2="28"
-              y2={isTop ? "10" : "4"}
+              y1={isTop ? "14" : "6"}
+              x2="32"
+              y2={isTop ? "14" : "6"}
               stroke="currentColor"
-              strokeWidth="1"
-              strokeOpacity="0.5"
+              strokeWidth="2.2"
+              strokeOpacity="1"
             />
             {/* Repeating vertical tick */}
             <line
-              x1="14"
-              y1={isTop ? "7" : "4"}
-              x2="14"
-              y2={isTop ? "10" : "7"}
+              x1="16"
+              y1={isTop ? "9" : "6"}
+              x2="16"
+              y2={isTop ? "14" : "11"}
               stroke="currentColor"
-              strokeWidth="1"
-              strokeOpacity="0.6"
+              strokeWidth="2.2"
+              strokeOpacity="1"
             />
             {/* 3-dot triangle cluster (∴ or ∵) */}
             {isTop ? (
-              <g fill="currentColor" fillOpacity="0.75">
-                <circle cx="14" cy="2.5" r="0.9" />
-                <circle cx="11.5" cy="5.5" r="0.9" />
-                <circle cx="16.5" cy="5.5" r="0.9" />
+              <g fill="currentColor" fillOpacity="1">
+                <circle cx="16" cy="2" r="1.7" />
+                <circle cx="12.8" cy="6" r="1.7" />
+                <circle cx="19.2" cy="6" r="1.7" />
               </g>
             ) : (
-              <g fill="currentColor" fillOpacity="0.75">
-                <circle cx="11.5" cy="8.5" r="0.9" />
-                <circle cx="16.5" cy="8.5" r="0.9" />
-                <circle cx="14" cy="11.5" r="0.9" />
+              <g fill="currentColor" fillOpacity="1">
+                <circle cx="12.8" cy="14" r="1.7" />
+                <circle cx="19.2" cy="14" r="1.7" />
+                <circle cx="16" cy="18" r="1.7" />
               </g>
             )}
             {/* Minor dot accent */}
             <circle
               cx="0"
-              cy={isTop ? "10" : "4"}
-              r="1"
+              cy={isTop ? "14" : "6"}
+              r="2.1"
               fill="currentColor"
-              fillOpacity="0.7"
+              fillOpacity="1"
             />
           </pattern>
         </defs>
@@ -82,7 +82,7 @@ export const NierBorderBand: React.FC<{
       </svg>
 
       {showAnchors && (
-        <span className="w-1.5 h-1.5 bg-nier-darker/70 flex-shrink-0 ml-1" />
+        <span className="w-2 h-2 bg-nier-darker flex-shrink-0 ml-1" />
       )}
     </div>
   );
@@ -99,13 +99,13 @@ export const NierCornerFrame: React.FC<{
   active?: boolean;
 }> = ({ children, className = '', bracketSize = 6, active = false }) => {
   return (
-    <div className={`relative ${className}`}>
+    <div className={`group/frame relative ${className}`}>
       {/* Top-Left */}
       <span
         aria-hidden="true"
         style={{ width: bracketSize, height: bracketSize }}
         className={`absolute -top-px -left-px border-t-2 border-l-2 pointer-events-none transition-colors duration-150 ${
-          active ? 'border-accent' : 'border-nier-darker/50'
+          active ? 'border-accent' : 'border-nier-darker/50 group-hover/frame:border-accent/70'
         }`}
       />
       {/* Top-Right */}
@@ -113,7 +113,7 @@ export const NierCornerFrame: React.FC<{
         aria-hidden="true"
         style={{ width: bracketSize, height: bracketSize }}
         className={`absolute -top-px -right-px border-t-2 border-r-2 pointer-events-none transition-colors duration-150 ${
-          active ? 'border-accent' : 'border-nier-darker/50'
+          active ? 'border-accent' : 'border-nier-darker/50 group-hover/frame:border-accent/70'
         }`}
       />
       {/* Bottom-Left */}
@@ -121,7 +121,7 @@ export const NierCornerFrame: React.FC<{
         aria-hidden="true"
         style={{ width: bracketSize, height: bracketSize }}
         className={`absolute -bottom-px -left-px border-b-2 border-l-2 pointer-events-none transition-colors duration-150 ${
-          active ? 'border-accent' : 'border-nier-darker/50'
+          active ? 'border-accent' : 'border-nier-darker/50 group-hover/frame:border-accent/70'
         }`}
       />
       {/* Bottom-Right */}
@@ -129,7 +129,7 @@ export const NierCornerFrame: React.FC<{
         aria-hidden="true"
         style={{ width: bracketSize, height: bracketSize }}
         className={`absolute -bottom-px -right-px border-b-2 border-r-2 pointer-events-none transition-colors duration-150 ${
-          active ? 'border-accent' : 'border-nier-darker/50'
+          active ? 'border-accent' : 'border-nier-darker/50 group-hover/frame:border-accent/70'
         }`}
       />
       {children}

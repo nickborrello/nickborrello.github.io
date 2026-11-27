@@ -1,39 +1,122 @@
+---
+name: Nicholas Borrello Portfolio
+description: A field-terminal visual system for an engineering portfolio.
+colors:
+  nier-beige: "#ded8c1"
+  nier-beige-dim: "#cfc9b0"
+  nier-dark: "#4b4845"
+  nier-darker: "#3a3836"
+  nier-panel: "#575451"
+  nier-grid: "#a19d8a"
+  accent: "#8c3a2c"
+typography:
+  display:
+    fontFamily: "Rajdhani, Inter, sans-serif"
+    fontSize: "6rem"
+    fontWeight: 700
+    lineHeight: 0.92
+    letterSpacing: "-0.035em"
+  headline:
+    fontFamily: "Rajdhani, Inter, sans-serif"
+    fontSize: "2.25rem"
+    fontWeight: 700
+    lineHeight: "2.5rem"
+    letterSpacing: "0.01em"
+  body:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.625
+  action:
+    fontFamily: "Rajdhani, Inter, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 700
+    lineHeight: 1.5
+  utility-action:
+    fontFamily: "Rajdhani, Inter, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 700
+    lineHeight: "1rem"
+    letterSpacing: "0.14em"
+  nav:
+    fontFamily: "Rajdhani, Inter, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: "0.14em"
+  tag:
+    fontFamily: "Rajdhani, Inter, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: "0.06em"
+rounded:
+  square: "0px"
+spacing:
+  unit: "0.25rem"
+  inline-gap: "0.375rem"
+  panel-inset: "1rem"
+  page-inset: "1.25rem"
+  page-inset-wide: "2rem"
+  content-max: "64rem"
+components:
+  button-primary:
+    backgroundColor: "{colors.nier-darker}"
+    textColor: "{colors.nier-beige}"
+    typography: "{typography.action}"
+    rounded: "{rounded.square}"
+    height: "2.75rem"
+  button-primary-hover:
+    backgroundColor: "{colors.nier-panel}"
+  button-outline:
+    backgroundColor: "rgb(207 201 176 / 30%)"
+    textColor: "{colors.nier-darker}"
+    typography: "{typography.utility-action}"
+    rounded: "{rounded.square}"
+  button-text:
+    textColor: "{colors.nier-darker}"
+    typography: "{typography.action}"
+    height: "2.75rem"
+  nav-item:
+    textColor: "{colors.nier-dark}"
+    typography: "{typography.nav}"
+    rounded: "{rounded.square}"
+  nav-item-current:
+    backgroundColor: "{colors.nier-darker}"
+    textColor: "{colors.nier-beige}"
+  skill-tag:
+    backgroundColor: "{colors.nier-beige}"
+    textColor: "{colors.nier-darker}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.square}"
+  capability-panel:
+    backgroundColor: "rgb(207 201 176 / 30%)"
+    rounded: "{rounded.square}"
+    padding: "{spacing.panel-inset}"
+  systems-drawing:
+    textColor: "{colors.nier-darker}"
+    width: "28rem"
+---
+
 # DESIGN.md — Nicholas Borrello Portfolio
 
-<!-- impeccable:design-schema 1 -->
-
-## World
-
-**"Field terminal" — NieR as seasoning, not skin.** The portfolio uses the materials of the NieR: Automata universe — warm beige ground, charcoal ink, Rajdhani display headings, subtle machine-red accent — without heavy game-menu or meta-telemetry baggage. The page is a clean, modern, scrollable engineering document whose primary subject is production software and systems engineering.
-
-## Palette
-
-| Token | Value | Role |
-|---|---|---|
-| `nier-beige` | `#ded8c1` | Page ground |
-| `nier-beige-dim` | `#cfc9b0` | Secondary panels, alt rows |
-| `nier-dark` | `#4b4845` | Secondary ink (labels, muted text) |
-| `nier-darker` | `#3a3836` | Primary ink (headings, body) |
-| `nier-panel` | `#575451` | Dark panel fills (buttons) |
-| `nier-grid` | `#a19d8a` | Faint hairlines |
-| `accent` | `#8c3a2c` | Links, focus rings, status dot, bullet markers |
-
-Contrast rules: ink `#3a3836` on beige `#ded8c1` ≈ 8.2:1 (passes AA/AAA for normal text). Accent is used at ≥ 4.5:1 against beige.
-
-## Typography
-
-- **Rajdhani** (500/600/700) — display headings, section labels, buttons, tech stack tags. Uppercase with tracking is reserved for short display strings.
-- **Inter** (400/500/600) — body, summaries, case study highlights, experience bullets.
-- Scale: display 2.5–5.25rem (hero title), section titles 2–2.5rem, body 0.9375–1.0625rem at comfortable reading measure.
-
-## Texture & borders
-
-- Fine 4px grid mesh applied as a fixed full-page background texture layer (behind all content, at low opacity). The sticky header and section panels sit on solid ground above it.
-- Hairline borders: 1px `nier-dark` at 10–20% opacity.
-- Corners: 2px radius (squared aesthetic).
-
-## Interaction & motion
-
-- Anchor navigation (`Work · Experience · Skills · About`) with sticky header; standard browser scrolling and native accessibility.
-- Static, scan-friendly skills layout without unnecessary disclosure steps.
-- Motion: subtle entrance transitions (`rise-in`, 300–450ms) respecting `prefers-reduced-motion`.
+<!-- impeccable:design-map -->
+Name: Nicholas Borrello Portfolio
+Colors: primary: accent #8c3a2c; neutral: nier-beige #ded8c1; neutral: nier-beige-dim #cfc9b0; neutral: nier-dark #4b4845; neutral: nier-darker #3a3836; neutral: nier-panel #575451 (+1 more in the sidecar)
+Fonts: Rajdhani (display, headline, action, utility-action, nav, tag); Inter (body)
+Spacing: unit 0.25rem, inline-gap 0.375rem, panel-inset 1rem, page-inset 1.25rem, page-inset-wide 2rem, content-max 64rem
+Radius: square 0px
+North Star: "Field terminal"
+Don't:
+- Don't turn the field-terminal reference into a game menu or use decorative telemetry in place of evidence.
+- Don't rely on red marks or technical ornaments to communicate meaning by themselves.
+Do:
+- Do use diagrams, screenshots, and native links to put the engineering work first.
+- Do keep essential content visible without animation and honor `prefers-reduced-motion`.
+Map: index.css
+Map: components/Hero.tsx
+Map: components/FeaturedWork.tsx
+Map: components/Header.tsx
+Map: components/Capabilities.tsx
+Map: components/diagrams/SystemsDrawing.tsx
+Full: .impeccable/design-full.md (read a section when you need its detail)

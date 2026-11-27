@@ -3,6 +3,8 @@ import { ArrowUpRight, Github } from 'lucide-react';
 import { PROJECTS } from '../data';
 import { ProjectItem } from '../types';
 import { Section } from './Section';
+import { Reveal } from './Reveal';
+import { ScrambleText } from './ScrambleText';
 import { ShopSiteMcpDiagram } from './diagrams/ShopSiteMcpDiagram';
 import { NierCornerFrame } from './NierDecorations';
 
@@ -37,9 +39,10 @@ const ProjectCaseStudy: React.FC<{ project: ProjectItem; index: number }> = ({ p
   const flip = index % 2 === 1;
 
   return (
-    <article className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-      {/* Visual with NieR Corner Brackets & Double-Line Frame */}
-      <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
+    <Reveal>
+      <article className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        {/* Visual with NieR Corner Brackets & Double-Line Frame */}
+        <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
         <NierCornerFrame bracketSize={8} className="p-1 sm:p-1.5 bg-nier-beige-dim/40 border border-nier-dark/25 shadow-sm">
           {/* Top Frame Label */}
           <div className="flex items-center justify-between px-2 py-1 border-b border-nier-dark/15 text-[10px] font-tech font-bold tracking-[0.16em] text-nier-dark/90 uppercase">
@@ -65,7 +68,7 @@ const ProjectCaseStudy: React.FC<{ project: ProjectItem; index: number }> = ({ p
         </div>
 
         <h3 className="mt-1.5 font-tech font-bold text-2xl sm:text-3xl tracking-[0.01em] text-nier-darker nier-shadow-sm">
-          {project.title}
+          <ScrambleText text={project.title} />
         </h3>
 
         <p className="mt-2.5 text-[15px] leading-relaxed text-nier-dark/90">{project.summary}</p>
@@ -103,7 +106,7 @@ const ProjectCaseStudy: React.FC<{ project: ProjectItem; index: number }> = ({ p
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 bg-nier-darker text-nier-beige px-4 py-2 font-tech font-bold tracking-[0.14em] text-xs uppercase hover:bg-nier-panel transition-all duration-150 border border-nier-darker shadow-sm"
+              className="group inline-flex items-center gap-1.5 bg-nier-darker text-nier-beige px-4 py-2 font-tech font-bold tracking-[0.14em] text-xs uppercase hover:bg-nier-panel active:scale-[0.98] transition-all duration-150 border border-nier-darker shadow-sm"
             >
               <span className="text-accent group-hover:translate-x-0.5 transition-transform" aria-hidden="true">◆</span>
               <span>Live Demo</span>
@@ -115,7 +118,7 @@ const ProjectCaseStudy: React.FC<{ project: ProjectItem; index: number }> = ({ p
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 bg-nier-beige-dim/30 border border-nier-dark/35 px-4 py-2 font-tech font-bold tracking-[0.14em] text-xs uppercase text-nier-darker hover:bg-nier-darker hover:text-nier-beige transition-all duration-150"
+              className="group inline-flex items-center gap-1.5 bg-nier-beige-dim/30 border border-nier-dark/35 px-4 py-2 font-tech font-bold tracking-[0.14em] text-xs uppercase text-nier-darker hover:bg-nier-darker hover:text-nier-beige active:scale-[0.98] transition-all duration-150"
             >
               <Github size={14} strokeWidth={2} aria-hidden="true" />
               <span>Repository</span>
@@ -124,7 +127,8 @@ const ProjectCaseStudy: React.FC<{ project: ProjectItem; index: number }> = ({ p
           )}
         </div>
       </div>
-    </article>
+      </article>
+    </Reveal>
   );
 };
 
@@ -135,6 +139,7 @@ export const FeaturedWork: React.FC = () => {
       label="Work"
       heading="Featured systems"
       intro="Production AI pipelines, agentic workspaces, and autonomous tooling."
+      staticHeading
     >
       <div className="space-y-16 sm:space-y-20">
         {FEATURED.map((project, i) => (
@@ -144,7 +149,7 @@ export const FeaturedWork: React.FC = () => {
 
       {/* Secondary work list with NieR Styling */}
       {ALSO_BUILT.length > 0 && (
-        <div className="mt-16 sm:mt-24 pt-10 border-t border-nier-dark/20">
+        <Reveal className="mt-16 sm:mt-24 pt-10 border-t border-nier-dark/20">
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 bg-nier-darker" aria-hidden="true" />
             <p className="font-tech font-bold tracking-[0.2em] text-xs text-nier-darker uppercase">
@@ -159,7 +164,7 @@ export const FeaturedWork: React.FC = () => {
                 className="group py-4 px-2 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6 hover:bg-nier-beige-dim/40 transition-colors"
               >
                 <div className="sm:w-56 sm:flex-shrink-0 flex items-center gap-2">
-                  <span className="text-accent opacity-0 group-hover:opacity-100 transition-opacity text-xs" aria-hidden="true">
+                  <span className="text-accent -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-200 text-xs" aria-hidden="true">
                     ◆
                   </span>
                   <span className="font-tech font-bold text-base tracking-[0.02em] text-nier-darker">
@@ -184,7 +189,7 @@ export const FeaturedWork: React.FC = () => {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       )}
     </Section>
   );

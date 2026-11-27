@@ -1,11 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { NierBorderBand } from './NierDecorations';
+import { Reveal } from './Reveal';
+import { ScrambleText } from './ScrambleText';
 
 interface SectionProps {
   id: string;
   label: string;
   heading: string;
   intro?: string;
+  /** Keep the heading immediately readable when this section enters the first viewport. */
+  staticHeading?: boolean;
   children: React.ReactNode;
 }
 
@@ -16,39 +20,16 @@ const SECTION_CODES: Record<string, string> = {
   about: '04',
 };
 
-export const Section: React.FC<SectionProps> = ({ id, label, heading, intro, children }) => {
-  const headRef = useRef<HTMLDivElement>(null);
-  const [revealed, setRevealed] = useState(false);
-
-  useEffect(() => {
-    const el = headRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setRevealed(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    const fallback = window.setTimeout(() => setRevealed(true), 1500);
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(fallback);
-    };
-  }, []);
-
+export const Section: React.FC<SectionProps> = ({ id, label, heading, intro, staticHeading = false, children }) => {
   const code = SECTION_CODES[id] || '00';
 
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-[120px] md:scroll-mt-20 relative">
       {/* Decorative NieR Border Band Divider */}
-      <NierBorderBand position="top" className="opacity-60" />
+      <NierBorderBand position="top" className="opacity-95" />
 
       <div className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-        <div ref={headRef} className={revealed ? 'rise-in' : 'opacity-0'}>
+        <Reveal>
           {/* Section System Code & Kicker */}
           <div className="flex items-center gap-2">
             <span className="font-tech font-bold tracking-[0.2em] text-xs text-accent uppercase">
@@ -69,7 +50,7 @@ export const Section: React.FC<SectionProps> = ({ id, label, heading, intro, chi
                 id={`${id}-heading`}
                 className="font-tech font-bold text-3xl sm:text-4xl tracking-[0.01em] text-nier-darker nier-shadow"
               >
-                {heading}
+                {staticHeading ? heading : <ScrambleText text={heading} />}
               </h2>
 
               {intro && (
@@ -77,7 +58,7 @@ export const Section: React.FC<SectionProps> = ({ id, label, heading, intro, chi
               )}
             </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className="mt-10 sm:mt-12">{children}</div>
       </div>

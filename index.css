@@ -16,6 +16,14 @@
 
   --font-tech: "Rajdhani", "Inter", sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
+
+  /* ------- Motion tokens -------
+     One shared deceleration curve for every transition utility.
+     Entrances (rise-in) and feedback both arrive with confident
+     exponential ease-out; exits are faster by convention. */
+  --ease-terminal: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-timing-function: var(--ease-terminal);
+  --default-transition-duration: 180ms;
 }
 
 /* ------- Base ------- */
@@ -71,8 +79,8 @@ body {
 /* ------- Texture: tactical field mesh ------- */
 @utility mesh {
   background-image:
-    linear-gradient(rgba(58, 56, 54, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(58, 56, 54, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(58, 56, 54, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 56, 54, 0.09) 1px, transparent 1px);
   background-size: 4px 4px;
 }
 
@@ -87,19 +95,35 @@ body {
 
 /* ------- Motion ------- */
 
+/* Scroll/load entrance: subtle rise + fade, shared curve.
+   Pair with an inline animationDelay for staggered sequences
+   (keep total sequence delay ≤ ~300ms). */
 @utility rise-in {
-  animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise-in 0.5s var(--ease-terminal) both;
 }
 
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ------- NieR text-decode effect -------
+The glitch homage lives entirely in ScrambleText (glyph decode +
+glitch-rgb chromatic split). Blocks use quiet rise-in only; no
+block-level clip-path glitching. */
+
+/* Brief chromatic aberration on scrambling glyphs only.
+   Machine-red + desaturated cyan split, echoing the accent. */
+@utility glitch-rgb {
+  text-shadow:
+    1.5px 0 rgba(140, 58, 44, 0.85),
+    -1.5px 0 rgba(88, 128, 136, 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -110,7 +134,9 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-timing-function: linear !important;
   }
 }

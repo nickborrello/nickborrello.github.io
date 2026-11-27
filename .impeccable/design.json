@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T03:12:45Z",
+  "title": "Design System: Nicholas Borrello Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "nier-beige": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "tonalRamp": ["oklch(15% 0.009 95)", "oklch(27% 0.017 95)", "oklch(38% 0.025 95)", "oklch(50% 0.032 95)", "oklch(62% 0.032 95)", "oklch(74% 0.028 95)", "oklch(86% 0.020 95)", "oklch(95% 0.009 95)"]
+      },
+      "nier-beige-dim": {
+        "role": "neutral",
+        "displayName": "Dim Paper",
+        "tonalRamp": ["oklch(15% 0.010 96)", "oklch(27% 0.019 96)", "oklch(38% 0.028 96)", "oklch(50% 0.034 96)", "oklch(62% 0.034 96)", "oklch(74% 0.031 96)", "oklch(86% 0.022 96)", "oklch(95% 0.010 96)"]
+      },
+      "nier-dark": {
+        "role": "neutral",
+        "displayName": "Soft Charcoal",
+        "tonalRamp": ["oklch(15% 0.002 68)", "oklch(27% 0.004 68)", "oklch(38% 0.005 68)", "oklch(50% 0.006 68)", "oklch(62% 0.006 68)", "oklch(74% 0.006 68)", "oklch(86% 0.004 68)", "oklch(95% 0.002 68)"]
+      },
+      "nier-darker": {
+        "role": "neutral",
+        "displayName": "Deep Charcoal",
+        "tonalRamp": ["oklch(15% 0.001 68)", "oklch(27% 0.002 68)", "oklch(38% 0.004 68)", "oklch(50% 0.004 68)", "oklch(62% 0.004 68)", "oklch(74% 0.004 68)", "oklch(86% 0.003 68)", "oklch(95% 0.001 68)"]
+      },
+      "nier-panel": {
+        "role": "neutral",
+        "displayName": "Panel Charcoal",
+        "tonalRamp": ["oklch(15% 0.002 68)", "oklch(27% 0.003 68)", "oklch(38% 0.005 68)", "oklch(50% 0.006 68)", "oklch(62% 0.006 68)", "oklch(74% 0.006 68)", "oklch(86% 0.004 68)", "oklch(95% 0.002 68)"]
+      },
+      "nier-grid": {
+        "role": "neutral",
+        "displayName": "Grid Stone",
+        "tonalRamp": ["oklch(15% 0.008 97)", "oklch(27% 0.015 97)", "oklch(38% 0.022 97)", "oklch(50% 0.027 97)", "oklch(62% 0.027 97)", "oklch(74% 0.025 97)", "oklch(86% 0.018 97)", "oklch(95% 0.008 97)"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Machine Red",
+        "tonalRamp": ["oklch(15% 0.042 32)", "oklch(27% 0.077 32)", "oklch(38% 0.112 32)", "oklch(50% 0.140 32)", "oklch(62% 0.140 32)", "oklch(74% 0.126 32)", "oklch(86% 0.091 32)", "oklch(95% 0.042 32)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Upper size of the responsive hero name." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings on wide viewports." },
+      "body": { "displayName": "Body", "purpose": "Portfolio prose with the hero's relaxed line height." },
+      "action": { "displayName": "Main Action", "purpose": "Natural-case links in the hero." },
+      "utility-action": { "displayName": "Utility Action", "purpose": "Compact tracked labels for project and resume links." },
+      "nav": { "displayName": "Navigation", "purpose": "Tracked section links in the desktop header." },
+      "tag": { "displayName": "Tag", "purpose": "Uppercase skill labels; smaller on project tech lists." }
+    },
+    "shadows": [
+      { "name": "shadow-sm", "value": "0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%)", "purpose": "Light separation on active navigation and work media." }
+    ],
+    "motion": [
+      { "name": "ease-terminal", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Shared deceleration curve for transitions and entrances." },
+      { "name": "default-transition", "value": "180ms", "purpose": "Default timing for local feedback." },
+      { "name": "rise-in", "value": "500ms", "purpose": "A small rise and fade for section entrances." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "360px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main, charcoal-filled action in the opening.",
+      "html": "<a class=\"ds-primary\" href=\"#work\">View work<svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14m-7-7 7 7 7-7\"/></svg></a>",
+      "css": ".ds-primary{display:inline-flex;min-height:44px;align-items:center;gap:12px;padding:0 16px;background:var(--color-nier-darker,#3a3836);color:var(--color-nier-beige,#ded8c1);font:700 16px/1.5 var(--font-tech,Rajdhani,Inter,sans-serif);text-decoration:none}.ds-primary:hover{background:var(--color-nier-panel,#575451)}.ds-primary:focus-visible{outline:2px solid var(--color-accent,#8c3a2c);outline-offset:2px;border-radius:1px}@media(prefers-reduced-motion:no-preference){.ds-primary svg{transition:transform 180ms var(--ease-terminal,cubic-bezier(.16,1,.3,1))}.ds-primary:hover svg{transform:translateY(2px)}}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "A compact utility action for supporting project material.",
+      "html": "<a class=\"ds-outline\" href=\"https://github.com/nickborrello\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 19c-4.3 1.3-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.8a5.3 5.3 0 0 0-1.4-3.7c.1-.4.6-1.8-.2-3.6 0 0-1.1-.4-3.6 1.4a12.4 12.4 0 0 0-6.6 0C5.9 1 4.8 1.4 4.8 1.4 4 3.2 4.5 4.6 4.6 5a5.3 5.3 0 0 0-1.4 3.7c0 5.3 3.1 6.5 6.1 6.8a3.4 3.4 0 0 0-.9 2.6V22\"/></svg>Repository<svg class=\"ds-outline-arrow\" aria-hidden=\"true\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-outline{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid color-mix(in oklab,var(--color-nier-dark,#4b4845) 35%,transparent);background:color-mix(in oklab,var(--color-nier-beige-dim,#cfc9b0) 30%,transparent);color:var(--color-nier-darker,#3a3836);font:700 12px/16px var(--font-tech,Rajdhani,Inter,sans-serif);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}.ds-outline-arrow{color:color-mix(in oklab,var(--color-nier-dark,#4b4845) 50%,transparent)}.ds-outline:hover{background:var(--color-nier-darker,#3a3836);color:var(--color-nier-beige,#ded8c1)}.ds-outline:hover .ds-outline-arrow{color:inherit}.ds-outline:focus-visible{outline:2px solid var(--color-accent,#8c3a2c);outline-offset:2px;border-radius:1px}@media(prefers-reduced-motion:no-preference){.ds-outline{transition:background-color 150ms,color 150ms,transform 150ms}.ds-outline:active{transform:scale(.98)}}"
+    },
+    {
+      "name": "Text Action",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "An unboxed contact or profile link next to the main action.",
+      "html": "<a class=\"ds-text-action\" href=\"mailto:nvborrello@gmail.com\"><svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/></svg>Email</a>",
+      "css": ".ds-text-action{display:inline-flex;min-height:44px;align-items:center;gap:6px;color:var(--color-nier-darker,#3a3836);font:700 16px/1.5 var(--font-tech,Rajdhani,Inter,sans-serif);text-decoration:none;text-underline-offset:4px}.ds-text-action:hover{color:var(--color-accent,#8c3a2c);text-decoration:underline}.ds-text-action:focus-visible{outline:2px solid var(--color-accent,#8c3a2c);outline-offset:2px;border-radius:1px}"
+    },
+    {
+      "name": "Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Right-angled anchor navigation with an inverted current state.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Section links\"><a href=\"#work\" aria-current=\"true\"><span aria-hidden=\"true\"></span>Work</a><a href=\"#experience\"><span aria-hidden=\"true\"></span>Experience</a></nav>",
+      "css": ".ds-nav{display:flex;gap:6px;flex-wrap:wrap}.ds-nav a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;color:var(--color-nier-dark,#4b4845);font:600 13px/1.5 var(--font-tech,Rajdhani,Inter,sans-serif);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}.ds-nav a span{width:4px;height:4px;background:currentColor;opacity:.4}.ds-nav a:not([aria-current]):hover{background:color-mix(in oklab,var(--color-nier-beige-dim,#cfc9b0) 60%,transparent);color:var(--color-nier-darker,#3a3836)}.ds-nav a[aria-current]{background:var(--color-nier-darker,#3a3836);color:var(--color-nier-beige,#ded8c1);box-shadow:0 1px 3px rgb(0 0 0 / 10%),0 1px 2px -1px rgb(0 0 0 / 10%)}.ds-nav a[aria-current] span{background:var(--color-accent,#8c3a2c);opacity:1;transform:rotate(45deg) scale(1.1)}.ds-nav a:focus-visible{outline:2px solid var(--color-accent,#8c3a2c);outline-offset:2px;border-radius:1px}"
+    },
+    {
+      "name": "Skill Tag",
+      "kind": "chip",
+      "refersTo": "skill-tag",
+      "description": "A static label, not a filter or action.",
+      "html": "<span class=\"ds-tag\"><span aria-hidden=\"true\"></span>TypeScript</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid color-mix(in oklab,var(--color-nier-dark,#4b4845) 25%,transparent);background:var(--color-nier-beige,#ded8c1);color:var(--color-nier-darker,#3a3836);font:600 12px/1.5 var(--font-tech,Rajdhani,Inter,sans-serif);letter-spacing:.06em;text-transform:uppercase}.ds-tag:hover{border-color:var(--color-nier-darker,#3a3836)}.ds-tag span{width:4px;height:4px;background:var(--color-nier-dark,#4b4845);opacity:.5}"
+    },
+    {
+      "name": "Capability Panel",
+      "kind": "card",
+      "refersTo": "capability-panel",
+      "description": "A square, corner-bracketed group for related skill tags.",
+      "html": "<section class=\"ds-capability\"><span class=\"ds-corner ds-tl\" aria-hidden=\"true\"></span><span class=\"ds-corner ds-tr\" aria-hidden=\"true\"></span><span class=\"ds-corner ds-bl\" aria-hidden=\"true\"></span><span class=\"ds-corner ds-br\" aria-hidden=\"true\"></span><h3>AI &amp; Applied ML<span aria-hidden=\"true\">[ 01 ]</span></h3><ul aria-label=\"AI and applied ML skills\"><li>LLM Agents</li><li>Structured Outputs</li></ul></section>",
+      "css": ".ds-capability{position:relative;display:inline-block;padding:16px;border:1px solid color-mix(in oklab,var(--color-nier-dark,#4b4845) 20%,transparent);background:color-mix(in oklab,var(--color-nier-beige-dim,#cfc9b0) 30%,transparent);color:var(--color-nier-darker,#3a3836);font-family:var(--font-tech,Rajdhani,Inter,sans-serif)}.ds-capability:hover{border-color:color-mix(in oklab,var(--color-nier-dark,#4b4845) 40%,transparent)}.ds-capability h3{display:flex;justify-content:space-between;gap:16px;align-items:center;margin:0;padding-bottom:8px;border-bottom:1px solid color-mix(in oklab,var(--color-nier-dark,#4b4845) 20%,transparent);font-size:16px;letter-spacing:.12em;text-transform:uppercase}.ds-capability h3 span{font-size:10px;letter-spacing:.16em;color:var(--color-accent,#8c3a2c)}.ds-capability ul{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}.ds-capability li{padding:4px 10px;border:1px solid color-mix(in oklab,var(--color-nier-dark,#4b4845) 25%,transparent);background:var(--color-nier-beige,#ded8c1);font:600 12px/1.5 var(--font-tech,Rajdhani,Inter,sans-serif);letter-spacing:.06em;text-transform:uppercase}.ds-capability li::before{content:'';display:inline-block;vertical-align:middle;width:4px;height:4px;margin-right:4px;background:var(--color-nier-dark,#4b4845);opacity:.5}.ds-capability li:hover{border-color:var(--color-nier-darker,#3a3836)}.ds-corner{position:absolute;width:6px;height:6px;border:2px solid color-mix(in oklab,var(--color-nier-darker,#3a3836) 50%,transparent);pointer-events:none}.ds-capability:hover .ds-corner{border-color:color-mix(in oklab,var(--color-accent,#8c3a2c) 70%,transparent)}.ds-tl{top:-1px;left:-1px;border-right:0;border-bottom:0}.ds-tr{top:-1px;right:-1px;border-left:0;border-bottom:0}.ds-bl{bottom:-1px;left:-1px;border-right:0;border-top:0}.ds-br{bottom:-1px;right:-1px;border-left:0;border-top:0}"
+    },
+    {
+      "name": "Systems Drawing",
+      "kind": "custom",
+      "refersTo": "systems-drawing",
+      "description": "A quiet portfolio-wide cutaway with a caption and three static layer labels.",
+      "html": "<figure class=\"ds-systems\"><figcaption>How I build AI systems</figcaption><div class=\"ds-system-grid\"><svg viewBox=\"0 0 95 128\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 29v75m69-86v74M34 41v79\" fill=\"none\" stroke=\"currentColor\" opacity=\".5\" stroke-dasharray=\"2 4\"/><path d=\"m8 101 52-22 24 16-52 23zm0-37 52-22 24 16-52 23zm0-37L60 5l24 16-52 23z\" stroke=\"currentColor\" fill=\"var(--color-nier-beige-dim,#cfc9b0)\"/><path d=\"m23 26 29-12 12 8-29 12zm15 79 26-11m-28 8 26-11\" fill=\"none\" stroke=\"currentColor\"/><path d=\"m24 63 18-8 11 7 15-6\" fill=\"none\" stroke=\"var(--color-accent,#8c3a2c)\" stroke-width=\"2\"/></svg><ul role=\"list\"><li>Applications</li><li>Applied AI</li><li>Data &amp; infrastructure</li></ul></div></figure>",
+      "css": ".ds-systems{width:100%;max-width:28rem;margin:0;border-block:1px solid color-mix(in oklab,var(--color-nier-dark,#4b4845) 35%,transparent);color:var(--color-nier-darker,#3a3836);font-family:var(--font-tech,Rajdhani,Inter,sans-serif)}.ds-systems figcaption{padding:12px 0 8px;border-bottom:1px solid color-mix(in oklab,var(--color-nier-dark,#4b4845) 20%,transparent);font-size:20px;font-weight:600}.ds-system-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;align-items:center;padding:8px 0}.ds-system-grid svg{width:100%;max-height:160px}.ds-system-grid ul{display:grid;grid-auto-rows:1fr;align-self:stretch;list-style:none;margin:0;padding:0}.ds-system-grid li{align-self:center;font-weight:700}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Field terminal",
+    "overview": "NieR: Automata is seasoning, not skin. The portfolio uses warm paper, charcoal ink, Rajdhani lettering, and a single machine-red accent. The field-terminal influence adds character without making the site behave like a game menu.",
+    "keyCharacteristics": [
+      "Clean, scrollable engineering document with the work in the foreground.",
+      "Flat tonal surfaces, squared forms, and restrained technical linework.",
+      "Readable type, native navigation, and motion that never gates information."
+    ],
+    "dos": [
+      "Do use diagrams, screenshots, and native links to put the engineering work first.",
+      "Do keep essential content visible without animation and honor `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "Don't turn the field-terminal reference into a game menu or use decorative telemetry in place of evidence.",
+      "Don't rely on red marks or technical ornaments to communicate meaning by themselves."
+    ]
+  }
+}

@@ -6,7 +6,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="relative mt-20 bg-nier-beige/95 border-t border-nier-dark/20 text-nier-darker">
       {/* Top Decorative Border Band */}
-      <NierBorderBand position="top" className="opacity-70" />
+      <NierBorderBand position="top" className="opacity-95" />
 
       {/* Main Terminal Status & Control Bar (Authentic NieR:Automata UI) */}
       <div className="max-w-5xl mx-auto px-5 sm:px-8 py-5">
@@ -57,7 +57,7 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Decorative Border Band */}
-      <NierBorderBand position="bottom" className="opacity-70" />
+      <NierBorderBand position="bottom" className="opacity-95" />
     </footer>
   );
 };

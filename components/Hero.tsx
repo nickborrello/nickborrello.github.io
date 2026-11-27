@@ -1,98 +1,47 @@
 import React from 'react';
-import { ArrowDown, Github, Mail } from 'lucide-react';
-import { USER_INFO } from '../data';
-import { NierCornerFrame } from './NierDecorations';
+import { ArrowDown, Github, Mail, MapPin } from 'lucide-react';
+import { CONTACTS, USER_INFO } from '../data';
+import { SystemsDrawing } from './diagrams/SystemsDrawing';
 
-export const Hero: React.FC = () => {
-  return (
-    <section aria-label="Introduction" className="relative">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 flex flex-col">
-        {/* System Telemetry / Location Header Badge */}
-        <div className="rise-in inline-flex flex-wrap items-center gap-2.5">
-          <NierCornerFrame bracketSize={4} className="inline-flex items-center gap-2 px-2.5 py-1 bg-nier-beige-dim/40 border border-nier-dark/20">
-            <span aria-hidden="true" className="w-1.5 h-1.5 bg-accent animate-pulse" />
-            <span className="font-tech font-bold tracking-[0.2em] text-[11px] text-nier-darker uppercase">
-              [ STATUS: ONLINE ]
-            </span>
-            <span className="hidden sm:inline font-tech font-semibold tracking-[0.16em] text-[11px] text-nier-dark uppercase">
-              // {USER_INFO.location} · {USER_INFO.status}
-            </span>
-          </NierCornerFrame>
-        </div>
+const heroContacts = CONTACTS.filter(({ platform }) => platform === 'GitHub' || platform === 'Email').reverse();
 
-        {/* Hero Title with NieR Offset Ghost Shadow */}
-        <div className="rise-in mt-6 flex items-start gap-4" style={{ animationDelay: '60ms' }}>
-          {/* NieR vertical left indicator rail */}
-          <div className="hidden sm:flex flex-col items-center pt-2 select-none" aria-hidden="true">
-            <span className="w-1.5 h-12 bg-nier-darker" />
-            <span className="w-0.5 h-8 bg-accent mt-1" />
-            <span className="text-[12px] text-accent mt-1 font-bold">◆</span>
-          </div>
-
-          <div>
-            <h1
-              className="font-tech font-bold text-nier-darker leading-[0.95] tracking-[0.01em] text-[clamp(2.75rem,9vw,5.25rem)] nier-shadow"
-            >
-              {USER_INFO.name}
-            </h1>
-
-            {/* Role / Subheading with NieR styling */}
-            <div className="mt-3 flex items-center gap-2">
-              <span className="w-2 h-0.5 bg-accent" aria-hidden="true" />
-              <p
-                className="font-tech font-semibold tracking-[0.22em] text-base sm:text-lg text-accent uppercase"
-              >
-                {USER_INFO.title}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Summary with NieR left quote/hairline bar */}
-        <div
-          className="rise-in mt-6 max-w-2xl pl-4 border-l-2 border-nier-dark/25"
-          style={{ animationDelay: '180ms' }}
-        >
-          <p className="text-[16px] sm:text-[18px] leading-relaxed text-nier-dark">
-            {USER_INFO.summary}
-          </p>
-        </div>
-
-        {/* CTAs — Styled with NieR geometric buttons */}
-        <div
-          className="rise-in mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5"
-          style={{ animationDelay: '240ms' }}
-        >
-          <a
-            href="#work"
-            className="group relative inline-flex items-center gap-2 bg-nier-darker text-nier-beige px-6 py-3 font-tech font-bold tracking-[0.14em] text-sm uppercase hover:bg-nier-panel transition-all duration-150 border border-nier-darker shadow-sm"
-          >
-            <span className="text-accent group-hover:translate-x-0.5 transition-transform" aria-hidden="true">◆</span>
-            <span>View Work</span>
-            <ArrowDown size={15} strokeWidth={2.5} aria-hidden="true" className="group-hover:translate-y-0.5 transition-transform" />
+/** Portfolio introduction paired with a traceable example of Nick's engineering work. */
+export const Hero: React.FC = () => (
+  <section aria-labelledby="intro-name" className="relative bg-nier-beige/75">
+    <div className="mx-auto grid max-w-5xl items-center gap-7 px-5 py-8 sm:px-8 sm:py-12 md:grid-cols-2 lg:gap-12 lg:py-14">
+      <div className="min-w-0">
+        <h1 id="intro-name" className="font-tech font-bold text-[clamp(2.5rem,10.3vw,6rem)] leading-[0.92] tracking-[-0.035em] md:text-[clamp(4rem,9vw,6rem)]">
+          {USER_INFO.name}
+        </h1>
+        <p className="mt-3 font-tech text-xl leading-tight font-semibold text-accent sm:text-2xl lg:mt-5">
+          {USER_INFO.title}
+        </p>
+        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-nier-dark sm:mt-5 sm:text-base">
+          {USER_INFO.summary}
+        </p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 min-[360px]:gap-x-5 sm:mt-7">
+          <a href="#work" className="group inline-flex min-h-11 items-center gap-3 bg-nier-darker px-4 font-tech font-bold text-nier-beige transition-colors hover:bg-nier-panel">
+            View work
+            <ArrowDown size={16} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5" />
           </a>
-
-          <a
-            href="https://github.com/nickborrello"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-2 bg-nier-beige-dim/30 border border-nier-dark/35 px-5 py-3 font-tech font-bold tracking-[0.14em] text-sm uppercase text-nier-darker hover:bg-nier-darker hover:text-nier-beige transition-all duration-150"
-          >
-            <span className="text-nier-dark/50 group-hover:text-accent transition-colors" aria-hidden="true">■</span>
-            <Github size={16} strokeWidth={2} aria-hidden="true" />
-            <span>GitHub</span>
-          </a>
-
-          <a
-            href="mailto:nvborrello@gmail.com"
-            className="group relative inline-flex items-center gap-2 bg-nier-beige-dim/30 border border-nier-dark/35 px-5 py-3 font-tech font-bold tracking-[0.14em] text-sm uppercase text-nier-darker hover:bg-nier-darker hover:text-nier-beige transition-all duration-150"
-          >
-            <span className="text-nier-dark/50 group-hover:text-accent transition-colors" aria-hidden="true">■</span>
-            <Mail size={16} strokeWidth={2} aria-hidden="true" />
-            <span>Email</span>
-          </a>
+          {heroContacts.map(({ platform, link }) => {
+            const isGitHub = platform === 'GitHub';
+            const Icon = isGitHub ? Github : Mail;
+            return (
+              <a key={platform} href={link} target={isGitHub ? '_blank' : undefined} rel={isGitHub ? 'noopener noreferrer' : undefined}
+                className="inline-flex min-h-11 items-center gap-1.5 font-tech font-bold underline-offset-4 hover:text-accent hover:underline">
+                <Icon size={15} aria-hidden="true" /> {platform}
+              </a>
+            );
+          })}
+        </div>
+        <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs leading-relaxed text-nier-dark sm:mt-6">
+          <span className="inline-flex items-center gap-1.5"><MapPin size={13} aria-hidden="true" />{USER_INFO.location}</span>
+          <span aria-hidden="true">/</span>
+          <span>{USER_INFO.status}</span>
         </div>
       </div>
-    </section>
-  );
-};
+      <SystemsDrawing />
+    </div>
+  </section>
+);

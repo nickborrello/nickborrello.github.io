@@ -1,6 +1,8 @@
 import React from 'react';
 import { CAPABILITY_GROUPS } from '../data';
 import { Section } from './Section';
+import { Reveal } from './Reveal';
+import { ScrambleText } from './ScrambleText';
 import { NierCornerFrame } from './NierDecorations';
 
 export const Capabilities: React.FC = () => {
@@ -13,16 +15,17 @@ export const Capabilities: React.FC = () => {
     >
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {CAPABILITY_GROUPS.map((group, idx) => (
+          <Reveal key={group.id} delay={Math.min(idx * 70, 210)} className="h-full">
           <NierCornerFrame
             key={group.id}
             bracketSize={6}
-            className="p-4 bg-nier-beige-dim/30 border border-nier-dark/20 flex flex-col justify-between hover:border-nier-dark/40 transition-colors"
+            className="h-full p-4 bg-nier-beige-dim/30 border border-nier-dark/20 flex flex-col justify-between hover:border-nier-dark/40 transition-colors"
           >
             <div>
               {/* Card Header with NieR System Tag */}
               <div className="flex items-center justify-between pb-2 border-b border-nier-dark/20">
                 <h3 className="font-tech font-bold text-sm sm:text-base tracking-[0.12em] text-nier-darker uppercase">
-                  {group.label}
+                  <ScrambleText text={group.label} />
                 </h3>
                 <span className="font-tech font-bold text-[10px] tracking-[0.16em] text-accent">
                   [ 0{idx + 1} ]
@@ -46,6 +49,7 @@ export const Capabilities: React.FC = () => {
               </ul>
             </div>
           </NierCornerFrame>
+          </Reveal>
         ))}
       </div>
     </Section>

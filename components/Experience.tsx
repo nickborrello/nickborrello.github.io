@@ -1,6 +1,8 @@
 import React from 'react';
 import { WORK_EXPERIENCE, EDUCATION } from '../data';
 import { Section } from './Section';
+import { Reveal } from './Reveal';
+import { ScrambleText } from './ScrambleText';
 
 const ExperienceItem: React.FC<{ item: (typeof WORK_EXPERIENCE)[number]; isCurrent?: boolean }> = ({
   item,
@@ -18,9 +20,10 @@ const ExperienceItem: React.FC<{ item: (typeof WORK_EXPERIENCE)[number]; isCurre
         <span className="text-xs font-bold">{isCurrent ? '◆' : '◇'}</span>
       </div>
 
+      <Reveal>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
         <h3 className="font-tech font-bold text-xl sm:text-2xl tracking-[0.01em] text-nier-darker nier-shadow-sm">
-          {item.role}
+          <ScrambleText text={item.role} />
         </h3>
         <span className="font-tech font-bold text-sm sm:text-base tracking-[0.08em] text-accent uppercase">
           // {item.company}
@@ -57,6 +60,7 @@ const ExperienceItem: React.FC<{ item: (typeof WORK_EXPERIENCE)[number]; isCurre
           </span>
         ))}
       </div>
+      </Reveal>
     </li>
   );
 };
@@ -99,9 +103,10 @@ export const Experience: React.FC = () => {
               >
                 ◆
               </span>
+              <Reveal as="div">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                 <h3 className="font-tech font-bold text-xl sm:text-2xl tracking-[0.01em] text-nier-darker nier-shadow-sm">
-                  {edu.degree}
+                  <ScrambleText text={edu.degree} />
                 </h3>
                 <span className="font-tech font-bold text-sm sm:text-base tracking-[0.06em] text-nier-dark uppercase">
                   // {edu.school}
@@ -121,6 +126,7 @@ export const Experience: React.FC = () => {
                   </li>
                 ))}
               </ul>
+              </Reveal>
             </li>
           ))}
         </ol>
