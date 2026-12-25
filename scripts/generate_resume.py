@@ -283,11 +283,11 @@ def generate_pdf(output_path):
     story.append(make_section_header("Selected Projects"))
     story.append(Spacer(1, 3))
 
-    # 1. Resumancer AI (Oct 2025)
+    # 1. Laplo (Nov 2026)
     proj1_header = Table([
         [
-            Paragraph("<b>Resumancer AI</b> &mdash; <i>Agentic Career Workspace</i>", item_title_style),
-            Paragraph("Oct 2025 &ndash; Present &nbsp;|&nbsp; Next.js, TypeScript, Vercel AI SDK, Supabase", item_subtitle_style)
+            Paragraph('<b>Laplo</b> (<a href="https://laplo.app" color="#4b4845">laplo.app</a>) &mdash; <i>AI Resume Workspace</i>', item_title_style),
+            Paragraph("Nov 2026 &ndash; Present &nbsp;|&nbsp; Next.js, TypeScript, Vercel AI SDK, Supabase", item_subtitle_style)
         ]
     ], colWidths=[260, 296])
     proj1_header.setStyle(TableStyle([
@@ -299,9 +299,9 @@ def generate_pdf(output_path):
     ]))
     story.append(proj1_header)
     story.append(Spacer(1, 1))
-    story.append(Paragraph(f'{DIAMOND}Built a career workspace comparing job requirements with a Master CV, proposing evidence-backed changes with reviewable diffs instead of unconstrained rewrites.', bullet_style))
+    story.append(Paragraph(f'{DIAMOND}Built a workspace that tailors a separate resume copy to each job posting, showing every AI edit as a diff the user accepts or rejects before exporting a PDF.', bullet_style))
     story.append(Spacer(1, 1))
-    story.append(Paragraph(f'{DIAMOND}Added ATS compatibility checks, model fallback, and PDF export so verified career data moves from job analysis to an application-ready resume.', bullet_style))
+    story.append(Paragraph(f"{DIAMOND}Added server-side grounding checks that drop edits introducing numbers or technologies the user's material doesn't support, plus usage metering that doesn't charge for failed AI requests.", bullet_style))
     story.append(Spacer(1, 3.5))
 
     # 2. ShopSite MCP Server (Jan 2026)
