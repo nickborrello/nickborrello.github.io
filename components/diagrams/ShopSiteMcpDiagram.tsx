@@ -1,87 +1,50 @@
 import React from 'react';
 
+/** Vertical connector with its transport label beside the arrow. */
+const Connector: React.FC<{ label: string }> = ({ label }) => (
+  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 py-1">
+    <svg viewBox="0 0 10 36" width="10" height="36" className="col-start-2" aria-hidden="true" focusable="false">
+      <path d="M5 0v29" stroke="currentColor" strokeWidth="1.4" />
+      <path d="m1 27 4 8 4-8z" fill="currentColor" />
+    </svg>
+    <p className="font-tech text-[13px] leading-tight font-semibold sm:text-sm">{label}</p>
+  </div>
+);
+
+const nodeClass = 'border border-nier-dark/30 bg-nier-beige-dim/45 px-3 py-3 sm:px-4';
+const titleClass = 'font-tech text-base leading-tight font-bold tracking-[0.04em] text-nier-darker sm:text-lg';
+const detailClass = 'mt-1 text-balance text-[13px] leading-snug';
+
 /**
  * ShopSite-MCP — architecture diagram.
- * Authored visual reflecting production implementation:
- * LLM Client connects via Model Context Protocol to ShopSite-MCP server, which exposes typed Zod tools wrapping legacy ShopSite XML/CGI endpoints with HMAC-SHA1 authentication.
+ * An LLM client connects over the Model Context Protocol to the ShopSite-MCP server, which
+ * exposes typed Zod tools wrapping legacy ShopSite XML/CGI endpoints with HMAC-SHA1 authentication.
+ *
+ * Built from HTML text rather than a scaled SVG so labels wrap and keep their size on narrow screens.
  */
-export const ShopSiteMcpDiagram: React.FC = () => {
-  const ink = '#4b4845';
-  const inkStrong = '#3a3836';
-  const dim = '#cfc9b0';
-  const accent = '#8c3a2c';
+export const ShopSiteMcpDiagram: React.FC = () => (
+  <figure aria-label="ShopSite MCP Server architecture" className="p-3 text-nier-dark sm:p-5">
+    <div className={`${nodeClass} text-center`}>
+      <p className={titleClass}>LLM client</p>
+      <p className={detailClass}>Any MCP host: Claude, IDEs, autonomous agent runtimes</p>
+    </div>
 
-  return (
-    <svg
-      viewBox="0 0 760 300"
-      role="img"
-      aria-label="ShopSite-MCP architecture diagram: an LLM client connects over the Model Context Protocol to the ShopSite-MCP server, which validates typed Zod tools and communicates with the legacy ShopSite Back Office via authenticated XML and CGI requests"
-      className="w-full h-auto block"
-    >
-      <defs>
-        <marker id="mcp-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L8,4 L0,8 z" fill={ink} fillOpacity="0.55" />
-        </marker>
-      </defs>
+    <Connector label="Model Context Protocol over stdio" />
 
-      {/* Header labels */}
-      <text x="24" y="24" fontFamily="Rajdhani, sans-serif" fontWeight="700" fontSize="12" letterSpacing="1.5" fill={inkStrong}>
-        MCP INFRASTRUCTURE
-      </text>
-      <text x="736" y="24" textAnchor="end" fontFamily="Rajdhani, sans-serif" fontWeight="600" fontSize="10" letterSpacing="1.2" fill={ink} fillOpacity="0.6">
-        LEGACY E-COMMERCE — SHOPSITE
-      </text>
+    <div className={`${nodeClass} border-l-[3px] border-l-accent`}>
+      <p className={titleClass}>ShopSite MCP server</p>
+      <p className={detailClass}>Typed Zod tools for products, orders, and inventory</p>
+      <p className={detailClass}>Schema validation on all parameters</p>
+      <p className="mt-1.5 font-tech text-sm leading-tight font-semibold text-accent">
+        Typed action boundaries, no raw API access
+      </p>
+    </div>
 
-      {/* LLM client */}
-      <rect x="220" y="40" width="320" height="52" rx="2" fill={dim} fillOpacity="0.45" stroke={ink} strokeOpacity="0.3" strokeWidth="1" />
-      <text x="380" y="62" textAnchor="middle" fontFamily="Rajdhani, sans-serif" fontWeight="700" fontSize="13" letterSpacing="1.5" fill={inkStrong}>
-        LLM CLIENT
-      </text>
-      <text x="380" y="79" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10" fill={ink} fillOpacity="0.7">
-        any MCP host — Claude, IDEs, autonomous agent runtimes
-      </text>
+    <Connector label="HMAC-SHA1 authenticated XML / CGI" />
 
-      {/* Connector: client → server */}
-      <line x1="380" y1="92" x2="380" y2="124" stroke={ink} strokeOpacity="0.55" strokeWidth="1.2" markerEnd="url(#mcp-arrow)" />
-      <text x="396" y="112" fontFamily="Rajdhani, sans-serif" fontWeight="600" fontSize="10.5" letterSpacing="1" fill={ink} fillOpacity="0.75">
-        MODEL CONTEXT PROTOCOL — STDIO
-      </text>
-
-      {/* MCP server */}
-      <rect x="220" y="128" width="320" height="74" rx="2" fill={dim} fillOpacity="0.45" stroke={ink} strokeOpacity="0.3" strokeWidth="1" />
-      <rect x="220" y="128" width="3" height="74" fill={accent} />
-      <text x="240" y="150" fontFamily="Rajdhani, sans-serif" fontWeight="700" fontSize="13" letterSpacing="1.5" fill={inkStrong}>
-        SHOPSITE-MCP SERVER
-      </text>
-      <text x="240" y="169" fontFamily="Inter, sans-serif" fontSize="10" fill={ink} fillOpacity="0.75">
-        typed Zod tools — products · orders · inventory
-      </text>
-      <text x="240" y="187" fontFamily="Rajdhani, sans-serif" fontWeight="600" fontSize="10.5" letterSpacing="0.8" fill={accent}>
-        TYPED ACTION BOUNDARIES — NO RAW API ACCESS
-      </text>
-
-      {/* Right annotation */}
-      <g fontFamily="Inter, sans-serif" fontSize="9.5" fill={ink} fillOpacity="0.65">
-        <text x="560" y="148" fontWeight="600">typed contracts:</text>
-        <text x="560" y="160">agents execute safe</text>
-        <text x="560" y="172">operations with schema</text>
-        <text x="560" y="184">validation on all params</text>
-      </g>
-
-      {/* Connector: server → data */}
-      <line x1="380" y1="202" x2="380" y2="234" stroke={ink} strokeOpacity="0.55" strokeWidth="1.2" markerEnd="url(#mcp-arrow)" />
-      <text x="396" y="222" fontFamily="Rajdhani, sans-serif" fontWeight="600" fontSize="10.5" letterSpacing="1" fill={ink} fillOpacity="0.75">
-        HMAC-SHA1 AUTHENTICATED XML / CGI
-      </text>
-
-      {/* Legacy back office */}
-      <rect x="220" y="238" width="320" height="52" rx="2" fill={dim} fillOpacity="0.45" stroke={ink} strokeOpacity="0.3" strokeWidth="1" />
-      <text x="380" y="260" textAnchor="middle" fontFamily="Rajdhani, sans-serif" fontWeight="700" fontSize="13" letterSpacing="1.5" fill={inkStrong}>
-        SHOPSITE BACK OFFICE
-      </text>
-      <text x="380" y="277" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10" fill={ink} fillOpacity="0.7">
-        XML / CGI endpoints — order processing &amp; catalog management
-      </text>
-    </svg>
-  );
-};
+    <div className={`${nodeClass} text-center`}>
+      <p className={titleClass}>ShopSite back office</p>
+      <p className={detailClass}>Legacy XML / CGI endpoints for order processing and catalog management</p>
+    </div>
+  </figure>
+);

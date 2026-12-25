@@ -65,14 +65,6 @@ export const NierBackground: React.FC = () => {
           <line x1="2%" y1="90%" x2="5%" y2="90%" />
         </g>
       </svg>
-
-      {/* Subtle Terminal Watermark Stamps */}
-      <div className="absolute top-20 right-6 font-tech text-[10px] tracking-[0.25em] text-nier-darker/20 uppercase select-none pointer-events-none hidden sm:block">
-        SYS.VER // 1.0.4 [AUTO] · YORHA TERMINAL
-      </div>
-      <div className="absolute bottom-24 left-6 font-tech text-[10px] tracking-[0.25em] text-nier-darker/20 uppercase select-none pointer-events-none hidden sm:block">
-        LOC: 35.9940° N, 78.8986° W · DURHAM_NC
-      </div>
     </div>
   );
 };

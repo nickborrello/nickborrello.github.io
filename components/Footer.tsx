@@ -8,23 +8,18 @@ export const Footer: React.FC = () => {
       {/* Top Decorative Border Band */}
       <NierBorderBand position="top" className="opacity-95" />
 
-      {/* Main Terminal Status & Control Bar (Authentic NieR:Automata UI) */}
+      {/* Name and contact links */}
       <div className="max-w-5xl mx-auto px-5 sm:px-8 py-5">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          {/* Left: Dual Vertical Bracket Indicator & Status Line */}
+          {/* Left: Dual Vertical Bracket Indicator & Name */}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1 flex-shrink-0" aria-hidden="true">
               <span className="w-1.5 h-5 bg-nier-darker" />
               <span className="w-0.5 h-5 bg-accent" />
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
-              <span className="font-tech font-bold tracking-[0.16em] text-sm text-nier-darker uppercase">
-                {USER_INFO.name}
-              </span>
-              <span className="font-tech font-medium tracking-[0.14em] text-xs text-nier-dark/90 uppercase">
-                // SYSTEM STATUS: OPERATIONAL · ALL SERVICES NOMINAL
-              </span>
-            </div>
+            <span className="font-tech font-bold tracking-[0.16em] text-sm text-nier-darker uppercase">
+              {USER_INFO.name}
+            </span>
           </div>
 
           {/* Right: Technical Cues / Action Navigation Hints */}
@@ -49,10 +44,9 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom copyright / terminal metadata row */}
-        <div className="mt-4 pt-3 border-t border-nier-dark/10 flex flex-col sm:flex-row sm:items-center sm:justify-between text-[11px] font-tech tracking-[0.14em] text-nier-dark/90 uppercase">
+        {/* Copyright */}
+        <div className="mt-4 pt-3 border-t border-nier-dark/10 text-[11px] font-tech tracking-[0.14em] text-nier-dark/90 uppercase">
           <span>© {new Date().getFullYear()} {USER_INFO.name.toUpperCase()} · ALL RIGHTS RESERVED</span>
-          <span>TERMINAL PROTOCOL 1.0.4 · YORHA FIELD INTERFACE</span>
         </div>
       </div>
 
