@@ -10,7 +10,7 @@ Single-page portfolio (index.html). Mode: **Experience** — the work itself lea
 
 ## Proof & content
 - Hero: a portfolio-wide view of the kinds of systems Nick builds, spanning applications, applied AI, and data & infrastructure. Employer-specific evidence belongs in the case studies and experience.
-- Three visual case studies: Resumancer (live screenshots from resumancer.dev in public/work/), Bay State AI Data Pipeline (authored mock-data onboarding console — pipeline is private), ShopSite-MCP (authored MCP architecture diagram — repo private).
+- Three visual case studies: Laplo (live screenshot of the example workspace at laplo.app in public/work/), Bay State AI Data Pipeline (authored mock-data onboarding console — pipeline is private), ShopSite-MCP (authored MCP architecture diagram — repo private).
 - Experience timeline (employment: Bay State, Atlas, Allegro; education: WPI MS separately).
 - Capabilities in three groups (Applied AI / Application Engineering / Data & Infrastructure), chips reveal 1–4 real usage examples; no tiers.
 - Dead URLs omitted (ShopSite-MCP repo, bay-state-app.vercel.app, ai-pdf-search, AxolotlAuctions, 7Factor). Resume CTA resolves to the generated /resume.pdf.
@@ -26,4 +26,4 @@ Single-page portfolio (index.html). Mode: **Experience** — the work itself lea
 
 ## Unresolved decisions
 - `public/resume.pdf` ships a generated resume (facts from data.ts only) so all Resume CTAs resolve; owner should replace with their official resume PDF before job applications.
-- Resumancer screenshots captured Aug 2026; re-capture if the product UI changes materially.
+- Laplo screenshot captured Dec 2026; re-capture if the product UI changes materially.
