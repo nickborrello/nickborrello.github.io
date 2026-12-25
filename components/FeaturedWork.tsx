@@ -11,10 +11,6 @@ import { NierCornerFrame } from './NierDecorations';
 const FEATURED = PROJECTS.filter((p) => p.featured);
 const ALSO_BUILT = PROJECTS.filter((p) => !p.featured);
 
-const DIAGRAM_ASPECTS: Record<string, string> = {
-  'p-shopsite': 'aspect-[76/30]', // viewBox 760×300
-};
-
 const CaseVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
   if (project.id === 'p-shopsite') {
     return <ShopSiteMcpDiagram />;
@@ -44,14 +40,8 @@ const ProjectCaseStudy: React.FC<{ project: ProjectItem; index: number }> = ({ p
         {/* Visual with NieR Corner Brackets & Double-Line Frame */}
         <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
         <NierCornerFrame bracketSize={8} className="p-1 sm:p-1.5 bg-nier-beige-dim/40 border border-nier-dark/25 shadow-sm">
-          {/* Top Frame Label */}
-          <div className="flex items-center justify-between px-2 py-1 border-b border-nier-dark/15 text-[10px] font-tech font-bold tracking-[0.16em] text-nier-dark/90 uppercase">
-            <span>[ SYSTEM_SPEC // 0{index + 1} ]</span>
-            <span>STATUS: VERIFIED</span>
-          </div>
-
           <div
-            className={`${DIAGRAM_ASPECTS[project.id] ?? 'aspect-[16/10]'} bg-nier-beige overflow-hidden border border-nier-dark/15 relative`}
+            className={`${project.image ? 'aspect-[16/10]' : ''} bg-nier-beige overflow-hidden border border-nier-dark/15 relative`}
           >
             <CaseVisual project={project} />
           </div>
@@ -153,7 +143,7 @@ export const FeaturedWork: React.FC = () => {
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 bg-nier-darker" aria-hidden="true" />
             <p className="font-tech font-bold tracking-[0.2em] text-xs text-nier-darker uppercase">
-              [ ARCHIVE // OTHER SYSTEMS & RESEARCH ]
+              Other systems & research
             </p>
           </div>
 

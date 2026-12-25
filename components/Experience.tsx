@@ -90,7 +90,7 @@ export const Experience: React.FC = () => {
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 bg-accent" aria-hidden="true" />
           <p className="font-tech font-bold tracking-[0.2em] text-xs text-nier-darker uppercase">
-            [ ACADEMIC_RECORD // EDUCATION ]
+            Education
           </p>
         </div>
 

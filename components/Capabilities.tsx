@@ -22,14 +22,10 @@ export const Capabilities: React.FC = () => {
             className="h-full p-4 bg-nier-beige-dim/30 border border-nier-dark/20 flex flex-col justify-between hover:border-nier-dark/40 transition-colors"
           >
             <div>
-              {/* Card Header with NieR System Tag */}
-              <div className="flex items-center justify-between pb-2 border-b border-nier-dark/20">
+              <div className="pb-2 border-b border-nier-dark/20">
                 <h3 className="font-tech font-bold text-sm sm:text-base tracking-[0.12em] text-nier-darker uppercase">
                   <ScrambleText text={group.label} />
                 </h3>
-                <span className="font-tech font-bold text-[10px] tracking-[0.16em] text-accent">
-                  [ 0{idx + 1} ]
-                </span>
               </div>
 
               {group.description && (
