@@ -113,6 +113,21 @@ body {
   }
 }
 
+/* Reveal's pre-entrance state. Scoped so that print and reduced
+   motion can never leave content hidden. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal-armed {
+    opacity: 0;
+  }
+}
+
+/* Printing mid-entrance must not capture a half-faded block. */
+@media print {
+  .rise-in {
+    animation: none;
+  }
+}
+
 /* ------- NieR text-decode effect -------
 The glitch homage lives entirely in ScrambleText (glyph decode +
 glitch-rgb chromatic split). Blocks use quiet rise-in only; no

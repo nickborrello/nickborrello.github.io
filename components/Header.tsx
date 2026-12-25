@@ -51,7 +51,7 @@ export const Header: React.FC = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-nier-beige/95 backdrop-blur-[2px] border-b border-nier-dark/20">
+    <header className="sticky print:static top-0 z-40 bg-nier-beige/95 backdrop-blur-[2px] border-b border-nier-dark/20">
       {/* Top Decorative NieR Micro-Pattern Band */}
       <NierBorderBand position="top" className="opacity-95" />
 
