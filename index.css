@@ -1,144 +1,100 @@
 @import "tailwindcss";
 
-/* ============================================================
-   Field terminal — NieR palette & UI Accents
-   See DESIGN.md for the durable rules.
-   ============================================================ */
+/* Work in colour. See DESIGN.md for the durable rules. */
 
 @theme {
-  --color-nier-beige: #ded8c1;
-  --color-nier-beige-dim: #cfc9b0;
-  --color-nier-dark: #4b4845;
-  --color-nier-darker: #3a3836;
-  --color-nier-panel: #575451;
-  --color-nier-grid: #a19d8a;
-  --color-accent: #8c3a2c;
+  --color-blue: #1d3df5;
+  --color-ink: #10122b;
+  --color-yellow: #ffd43a;
+  --color-green: #14532d;
+  --color-orange: #ef5a35;
+  --color-umber: #1c0d08;
+  --color-sky: #c9d4ff;
 
-  --font-tech: "Rajdhani", "Inter", sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "Archivo", Arial, sans-serif;
 
-  /* ------- Motion tokens -------
-     One shared deceleration curve for every transition utility.
-     Entrances (rise-in) and feedback both arrive with confident
-     exponential ease-out; exits are faster by convention. */
-  --ease-terminal: cubic-bezier(0.16, 1, 0.3, 1);
-  --default-transition-timing-function: var(--ease-terminal);
+  /* Height of the sticky header, used as the anchor offset. */
+  --spacing-header: 6rem;
+
   --default-transition-duration: 180ms;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --spacing-header: 4.25rem;
+  }
 }
 
 /* ------- Base ------- */
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-blue);
 }
 
 body {
-  background-color: var(--color-nier-beige);
-  color: var(--color-nier-darker);
+  background: #fff;
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  font-size: 1.0625rem;
+  line-height: 1.55;
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
-  text-rendering: optimizeLegibility;
-  position: relative;
-  min-height: 100vh;
 }
 
 ::selection {
-  background: var(--color-nier-darker);
-  color: var(--color-nier-beige);
+  background: var(--color-ink);
+  color: var(--color-yellow);
 }
 
-/* ------- Focus visibility ------- */
-
+/* White ring plus ink halo stays visible on every colour field. */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid #fff;
   outline-offset: 2px;
-  border-radius: 1px;
+  box-shadow: 0 0 0 8px var(--color-ink);
 }
 
-/* ------- Scrollbar ------- */
+/* ------- Type ------- */
 
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-nier-beige);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-nier-grid);
-  border: 3px solid var(--color-nier-beige);
-  border-radius: 0;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-nier-dark);
+@utility display {
+  font-stretch: 115%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
-/* ------- Texture: tactical field mesh ------- */
-@utility mesh {
-  background-image:
-    linear-gradient(rgba(58, 56, 54, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(58, 56, 54, 0.09) 1px, transparent 1px);
-  background-size: 4px 4px;
-}
-
-/* ------- NieR Text Drop Shadows ------- */
-@utility nier-shadow {
-  text-shadow: 2px 2px 0px rgba(58, 56, 54, 0.22);
-}
-
-@utility nier-shadow-sm {
-  text-shadow: 1px 1px 0px rgba(58, 56, 54, 0.18);
-}
-
-/* ------- Motion ------- */
-
-/* Scroll/load entrance: subtle rise + fade, shared curve.
-   Pair with an inline animationDelay for staggered sequences
-   (keep total sequence delay ≤ ~300ms). */
-@utility rise-in {
-  animation: rise-in 0.5s var(--ease-terminal) both;
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  &:hover {
+    text-decoration-thickness: 4px;
   }
 }
 
-/* Reveal's pre-entrance state. Scoped so that print and reduced
-   motion can never leave content hidden. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  .reveal-armed {
-    opacity: 0;
-  }
-}
+/* ------- Print ------- */
 
-/* Printing mid-entrance must not capture a half-faded block. */
 @media print {
-  .rise-in {
-    animation: none;
+  /* White text depends on its colour field, so keep the fields. */
+  * {
+    print-color-adjust: exact;
   }
-}
 
-/* ------- NieR text-decode effect -------
-The glitch homage lives entirely in ScrambleText (glyph decode +
-glitch-rgb chromatic split). Blocks use quiet rise-in only; no
-block-level clip-path glitching. */
+  li,
+  img,
+  figure {
+    break-inside: avoid;
+  }
 
-/* Brief chromatic aberration on scrambling glyphs only.
-   Machine-red + desaturated cyan split, echoing the accent. */
-@utility glitch-rgb {
-  text-shadow:
-    1.5px 0 rgba(140, 58, 44, 0.85),
-    -1.5px 0 rgba(88, 128, 136, 0.6);
+  /* Skills and contact share the last page. */
+  #skills {
+    break-before: page;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -148,10 +104,6 @@ block-level clip-path glitching. */
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    transition-timing-function: linear !important;
   }
 }

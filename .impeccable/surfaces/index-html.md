@@ -16,20 +16,20 @@ Single-page portfolio (index.html). Mode: **Experience** — the work itself lea
 - Action: click View Work / open GitHub / email / view resume — the contact path must be reachable from the first viewport and repeated at the close.
 
 ## Proof & content
-- Hero: a portfolio-wide view of the kinds of systems Nick builds, spanning applications, applied AI, and data & infrastructure. Employer-specific evidence belongs in the case studies and experience.
+- Hero: name, role, and actions beside two close-ups of real product screens (Bay State review list, Laplo suggested edit).
 - Three visual case studies: Laplo (live screenshot of the example workspace at laplo.app in public/work/), Bay State AI Data Pipeline (authored mock-data onboarding console — pipeline is private), ShopSite-MCP (authored MCP architecture diagram — repo private).
 - Experience timeline (employment: Bay State, Atlas, Allegro; education: WPI MS separately).
-- Capabilities in three groups (Applied AI / Application Engineering / Data & Infrastructure), chips reveal 1–4 real usage examples; no tiers.
+- Skills in three plain lists; no tiers.
 - Dead URLs omitted (ShopSite-MCP repo, bay-state-app.vercel.app, ai-pdf-search, AxolotlAuctions, 7Factor). Resume CTA resolves to the generated /resume.pdf.
 - Contact: email, GitHub, LinkedIn. GitHub activity widget removed.
 
 ## Constraints
-- NieR influence is 20% seasoning: palette/type/texture only, no game menu, no boot, no scanlines, no fake metadata, no nested bordered panels, no S/A tier grades.
-- Normal document scrolling at all viewports (320 → 1440+); sticky light header on desktop; keyboard/screen-reader semantics default.
+- No NieR styling, ornaments, or decorative game text.
+- Normal document scrolling at all viewports (320 → 1440+); sticky header; keyboard/screen-reader semantics default.
 - prefers-reduced-motion respected; no mandatory animation before content.
 
 ## Chosen direction & memorable moment
-"Field terminal" document (see DESIGN.md). A light exploded drawing beside the intro shows how applications, model logic, and infrastructure fit together. The name and role lead; all layer labels are visible without interaction, and the project details stay in Featured Work.
+"Work in colour" (see DESIGN.md). Full-width colour fields, one per featured project, with large type and real product screens.
 
 ## Unresolved decisions
 - `public/resume.pdf` ships a generated resume (facts from data.ts only) so all Resume CTAs resolve; owner should replace with their official resume PDF before job applications.

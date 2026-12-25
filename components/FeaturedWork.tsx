@@ -1,186 +1,109 @@
 import React from 'react';
-import { ArrowUpRight, Github } from 'lucide-react';
 import { PROJECTS } from '../data';
 import { ProjectItem } from '../types';
-import { Section } from './Section';
-import { Reveal } from './Reveal';
-import { ScrambleText } from './ScrambleText';
+import { Band } from './Section';
+import { externalLink } from './externalLink';
 import { ShopSiteMcpDiagram } from './diagrams/ShopSiteMcpDiagram';
-import { NierCornerFrame } from './NierDecorations';
 
 const FEATURED = PROJECTS.filter((p) => p.featured);
 const ALSO_BUILT = PROJECTS.filter((p) => !p.featured);
 
+/** Each project owns a colour field, taken from its product where it has one. */
+const TONES: Record<string, { band: string; rule: string }> = {
+  'p-baystate': { band: 'bg-green text-white', rule: 'border-yellow' },
+  'p-laplo': { band: 'bg-orange text-umber', rule: 'border-umber' },
+  'p-shopsite': { band: 'bg-sky text-ink', rule: 'border-blue' },
+};
+const DEFAULT_TONE = { band: 'bg-white text-ink', rule: 'border-ink' };
+
 const CaseVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
-  if (project.id === 'p-shopsite') {
-    return <ShopSiteMcpDiagram />;
-  }
-  if (project.image) {
-    return (
-      <img
-        src={project.image}
-        alt={project.imageAlt ?? `${project.title} screenshot`}
-        width={1440}
-        height={900}
-        loading="lazy"
-        decoding="async"
-        className="w-full h-full object-cover"
-      />
-    );
-  }
-  return null;
+  if (project.id === 'p-shopsite') return <ShopSiteMcpDiagram />;
+  if (!project.image) return null;
+  return (
+    <img
+      src={project.image}
+      alt={project.imageAlt ?? `${project.title} screenshot`}
+      width={1280}
+      height={800}
+      loading="lazy"
+      decoding="async"
+      className="w-full shadow-[0_14px_0_rgb(0_0_0/0.22)]"
+    />
+  );
 };
 
-const ProjectCaseStudy: React.FC<{ project: ProjectItem; index: number }> = ({ project, index }) => {
-  const flip = index % 2 === 1;
+const ProjectCaseStudy: React.FC<{ project: ProjectItem; flip: boolean }> = ({ project, flip }) => {
+  const tone = TONES[project.id] ?? DEFAULT_TONE;
+  const projectLink = project.link ?? project.repoUrl;
 
   return (
-    <Reveal>
-      <article className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        {/* Visual with NieR Corner Brackets & Double-Line Frame */}
-        <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
-        <NierCornerFrame bracketSize={8} className="p-1 sm:p-1.5 bg-nier-beige-dim/40 border border-nier-dark/25 shadow-sm">
-          <div
-            className={`${project.image ? 'aspect-[16/10]' : ''} bg-nier-beige overflow-hidden border border-nier-dark/15 relative`}
-          >
+    <article aria-labelledby={`${project.id}-title`}>
+      <Band tone={tone.band}>
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
             <CaseVisual project={project} />
           </div>
-        </NierCornerFrame>
-      </div>
-
-      {/* Copy */}
-      <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-accent" aria-hidden="true" />
-          <span className="font-tech font-bold tracking-[0.18em] text-xs text-accent uppercase">
-            FEATURED PROJECT // 0{index + 1}
-          </span>
+          <div className="lg:col-span-5">
+            <h2 id={`${project.id}-title`} className="display text-[clamp(2rem,3.7vw,3.125rem)] leading-[1.02]">
+              {project.title}
+            </h2>
+            <p className="mt-4 text-lg">{project.summary}</p>
+          </div>
         </div>
 
-        <h3 className="mt-1.5 font-tech font-bold text-2xl sm:text-3xl tracking-[0.01em] text-nier-darker nier-shadow-sm">
-          <ScrambleText text={project.title} />
-        </h3>
-
-        <p className="mt-2.5 text-[15px] leading-relaxed text-nier-dark/90">{project.summary}</p>
-
-        {project.highlights && project.highlights.length > 0 && (
-          <ul className="mt-4 space-y-2">
+        {project.highlights && (
+          <ul className="mt-10 grid gap-6 md:grid-cols-3 lg:mt-14 lg:gap-14">
             {project.highlights.map((item) => (
-              <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-nier-dark/90 items-start">
-                <span aria-hidden="true" className="mt-[5px] text-accent font-bold text-xs flex-shrink-0">
-                  ◆
-                </span>
-                <span>{item}</span>
+              <li key={item} className={`border-t-[3px] pt-3.5 text-base ${tone.rule}`}>
+                {item}
               </li>
             ))}
           </ul>
         )}
 
-        {/* Tech Tags with NieR Styling */}
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {project.tech.map((t) => (
-            <span
-              key={t}
-              className="inline-flex items-center gap-1 px-2 py-0.5 border border-nier-dark/30 bg-nier-beige-dim/40 text-[11px] font-tech font-semibold tracking-[0.06em] uppercase text-nier-darker"
-            >
-              <span aria-hidden="true" className="text-[8px] text-nier-dark/50">■</span>
-              <span>{t}</span>
-            </span>
+        <p className="mt-7 text-base font-semibold">{project.tech.join(', ')}</p>
+
+        {projectLink && (
+          <a
+            href={projectLink}
+            {...externalLink(projectLink)}
+            className="mt-6 inline-flex min-h-12 items-center bg-umber px-6 font-bold text-white transition-colors hover:bg-white hover:text-umber"
+          >
+            {project.link ? `Open ${new URL(project.link).hostname}` : 'View the code'}
+          </a>
+        )}
+      </Band>
+    </article>
+  );
+};
+
+export const FeaturedWork: React.FC = () => (
+  <section id="work" aria-label="Featured work" className="scroll-mt-header">
+    {FEATURED.map((project, i) => (
+      <ProjectCaseStudy key={project.id} project={project} flip={i % 2 === 1} />
+    ))}
+
+    {ALSO_BUILT.length > 0 && (
+      <Band className="pt-14 lg:pt-22">
+        <h2 className="display text-[clamp(2.25rem,5vw,4rem)]">Also built</h2>
+        <ul className="mt-7 grid gap-8 md:grid-cols-2 lg:gap-16">
+          {ALSO_BUILT.map((project) => (
+            <li key={project.id}>
+              <h3 className="text-2xl leading-tight font-bold">
+                {project.repoUrl ? (
+                  <a href={project.repoUrl} {...externalLink(project.repoUrl)} className="link text-blue">
+                    {project.title}
+                  </a>
+                ) : (
+                  project.title
+                )}
+              </h3>
+              <p className="mt-2">{project.summary}</p>
+              <p className="mt-2 text-base font-semibold">{project.tech.join(', ')}</p>
+            </li>
           ))}
-        </div>
-
-        {/* Action CTAs with NieR styling */}
-        <div className="mt-6 flex items-center gap-3.5">
-          {project.link && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 bg-nier-darker text-nier-beige px-4 py-2 font-tech font-bold tracking-[0.14em] text-xs uppercase hover:bg-nier-panel active:scale-[0.98] transition-all duration-150 border border-nier-darker shadow-sm"
-            >
-              <span className="text-accent group-hover:translate-x-0.5 transition-transform" aria-hidden="true">◆</span>
-              <span>Live Demo</span>
-              <ArrowUpRight size={14} strokeWidth={2.5} aria-hidden="true" className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-          )}
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 bg-nier-beige-dim/30 border border-nier-dark/35 px-4 py-2 font-tech font-bold tracking-[0.14em] text-xs uppercase text-nier-darker hover:bg-nier-darker hover:text-nier-beige active:scale-[0.98] transition-all duration-150"
-            >
-              <Github size={14} strokeWidth={2} aria-hidden="true" />
-              <span>Repository</span>
-              <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" className="text-nier-dark/50 group-hover:text-nier-beige transition-colors" />
-            </a>
-          )}
-        </div>
-      </div>
-      </article>
-    </Reveal>
-  );
-};
-
-export const FeaturedWork: React.FC = () => {
-  return (
-    <Section
-      id="work"
-      label="Work"
-      heading="Featured systems"
-      intro="Production AI pipelines, agentic workspaces, and autonomous tooling."
-      staticHeading
-    >
-      <div className="space-y-16 sm:space-y-20">
-        {FEATURED.map((project, i) => (
-          <ProjectCaseStudy key={project.id} project={project} index={i} />
-        ))}
-      </div>
-
-      {/* Secondary work list with NieR Styling */}
-      {ALSO_BUILT.length > 0 && (
-        <Reveal className="mt-16 sm:mt-24 pt-10 border-t border-nier-dark/20">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-nier-darker" aria-hidden="true" />
-            <p className="font-tech font-bold tracking-[0.2em] text-xs text-nier-darker uppercase">
-              Other systems & research
-            </p>
-          </div>
-
-          <ul className="mt-5 divide-y divide-nier-dark/15 border-y border-nier-dark/15">
-            {ALSO_BUILT.map((p) => (
-              <li
-                key={p.id}
-                className="group py-4 px-2 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6 hover:bg-nier-beige-dim/40 transition-colors"
-              >
-                <div className="sm:w-56 sm:flex-shrink-0 flex items-center gap-2">
-                  <span className="text-accent -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-200 text-xs" aria-hidden="true">
-                    ◆
-                  </span>
-                  <span className="font-tech font-bold text-base tracking-[0.02em] text-nier-darker">
-                    {p.title}
-                  </span>
-                  {p.repoUrl && (
-                    <a
-                      href={p.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-nier-dark hover:text-accent transition-colors"
-                      aria-label={`${p.title} repository`}
-                    >
-                      <ArrowUpRight size={13} strokeWidth={2} />
-                    </a>
-                  )}
-                </div>
-                <span className="text-sm text-nier-dark/90 flex-1">{p.summary}</span>
-                <span className="font-tech font-semibold tracking-[0.08em] text-[11px] uppercase text-nier-dark/90 sm:w-48 sm:text-right sm:flex-shrink-0">
-                  {p.tech.slice(0, 3).join(' · ')}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      )}
-    </Section>
-  );
-};
+        </ul>
+      </Band>
+    )}
+  </section>
+);
