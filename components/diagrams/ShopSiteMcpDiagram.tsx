@@ -1,50 +1,42 @@
 import React from 'react';
 
-/** Vertical connector with its transport label beside the arrow. */
+/** Vertical connector with its transport label beside the line. */
 const Connector: React.FC<{ label: string }> = ({ label }) => (
-  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 py-1">
-    <svg viewBox="0 0 10 36" width="10" height="36" className="col-start-2" aria-hidden="true" focusable="false">
-      <path d="M5 0v29" stroke="currentColor" strokeWidth="1.4" />
-      <path d="m1 27 4 8 4-8z" fill="currentColor" />
-    </svg>
-    <p className="font-tech text-[13px] leading-tight font-semibold sm:text-sm">{label}</p>
+  <div className="flex items-center gap-3.5 pl-5 sm:pl-7">
+    <span className="h-13 w-1 shrink-0 bg-blue" aria-hidden="true" />
+    <p className="text-[15px] leading-tight font-semibold">{label}</p>
   </div>
 );
 
-const nodeClass = 'border border-nier-dark/30 bg-nier-beige-dim/45 px-3 py-3 sm:px-4';
-const titleClass = 'font-tech text-base leading-tight font-bold tracking-[0.04em] text-nier-darker sm:text-lg';
-const detailClass = 'mt-1 text-balance text-[13px] leading-snug';
+const Node: React.FC<{ title: string; tone?: string; children: React.ReactNode }> = ({
+  title,
+  tone = 'bg-white',
+  children,
+}) => (
+  <div className={`p-5 sm:p-7 ${tone}`}>
+    <p className="text-xl leading-tight font-bold sm:text-2xl">{title}</p>
+    <p className="mt-1.5 text-[15px] leading-normal">{children}</p>
+  </div>
+);
 
 /**
- * ShopSite-MCP — architecture diagram.
- * An LLM client connects over the Model Context Protocol to the ShopSite-MCP server, which
- * exposes typed Zod tools wrapping legacy ShopSite XML/CGI endpoints with HMAC-SHA1 authentication.
+ * ShopSite MCP architecture: an LLM client reaches legacy ShopSite XML/CGI
+ * endpoints through typed, validated tools.
  *
- * Built from HTML text rather than a scaled SVG so labels wrap and keep their size on narrow screens.
+ * Built from HTML text rather than a scaled SVG so labels wrap and keep their
+ * size on narrow screens.
  */
 export const ShopSiteMcpDiagram: React.FC = () => (
-  <figure aria-label="ShopSite MCP Server architecture" className="p-3 text-nier-dark sm:p-5">
-    <div className={`${nodeClass} text-center`}>
-      <p className={titleClass}>LLM client</p>
-      <p className={detailClass}>Any MCP host: Claude, IDEs, autonomous agent runtimes</p>
-    </div>
-
+  <figure aria-label="ShopSite MCP Server architecture">
+    <Node title="LLM client">Any MCP host: Claude, IDEs, autonomous agent runtimes</Node>
     <Connector label="Model Context Protocol over stdio" />
-
-    <div className={`${nodeClass} border-l-[3px] border-l-accent`}>
-      <p className={titleClass}>ShopSite MCP server</p>
-      <p className={detailClass}>Typed Zod tools for products, orders, and inventory</p>
-      <p className={detailClass}>Schema validation on all parameters</p>
-      <p className="mt-1.5 font-tech text-sm leading-tight font-semibold text-accent">
-        Typed action boundaries, no raw API access
-      </p>
-    </div>
-
+    <Node title="ShopSite MCP server" tone="bg-blue text-white">
+      Typed Zod tools for products, orders, and inventory. Schema validation on all parameters,
+      with no raw API access.
+    </Node>
     <Connector label="HMAC-SHA1 authenticated XML / CGI" />
-
-    <div className={`${nodeClass} text-center`}>
-      <p className={titleClass}>ShopSite back office</p>
-      <p className={detailClass}>Legacy XML / CGI endpoints for order processing and catalog management</p>
-    </div>
+    <Node title="ShopSite back office">
+      Legacy XML / CGI endpoints for order processing and catalog management
+    </Node>
   </figure>
 );

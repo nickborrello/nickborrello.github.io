@@ -1,53 +1,20 @@
 import React from 'react';
 import { CAPABILITY_GROUPS } from '../data';
 import { Section } from './Section';
-import { Reveal } from './Reveal';
-import { ScrambleText } from './ScrambleText';
-import { NierCornerFrame } from './NierDecorations';
 
-export const Capabilities: React.FC = () => {
-  return (
-    <Section
-      id="skills"
-      label="Skills"
-      heading="Technical capabilities"
-      intro="Core technologies, frameworks, and engineering competencies."
-    >
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {CAPABILITY_GROUPS.map((group, idx) => (
-          <Reveal key={group.id} delay={Math.min(idx * 70, 210)} className="h-full">
-          <NierCornerFrame
-            key={group.id}
-            bracketSize={6}
-            className="h-full p-4 bg-nier-beige-dim/30 border border-nier-dark/20 flex flex-col justify-between hover:border-nier-dark/40 transition-colors"
-          >
-            <div>
-              <div className="pb-2 border-b border-nier-dark/20">
-                <h3 className="font-tech font-bold text-sm sm:text-base tracking-[0.12em] text-nier-darker uppercase">
-                  <ScrambleText text={group.label} />
-                </h3>
-              </div>
-
-              {group.description && (
-                <p className="mt-2 text-xs leading-relaxed text-nier-dark/90">{group.description}</p>
-              )}
-
-              <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${group.label} skills`}>
-                {group.skills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 border border-nier-dark/25 bg-nier-beige font-tech font-semibold tracking-[0.06em] text-[12px] uppercase text-nier-darker hover:border-nier-darker transition-colors"
-                  >
-                    <span className="text-[8px] text-nier-dark/50" aria-hidden="true">■</span>
-                    <span>{skill}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </NierCornerFrame>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
-  );
-};
+export const Capabilities: React.FC = () => (
+  <Section id="skills" heading="Skills" tone="bg-yellow text-ink" className="py-14 lg:py-22">
+    <div className="mt-8 grid gap-9 md:grid-cols-3 lg:gap-16">
+      {CAPABILITY_GROUPS.map((group) => (
+        <div key={group.id}>
+          <h3 className="text-lg font-bold">{group.label}</h3>
+          <ul className="mt-3 text-[clamp(1.25rem,1.8vw,1.5rem)] leading-[1.4] font-semibold">
+            {group.skills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </Section>
+);

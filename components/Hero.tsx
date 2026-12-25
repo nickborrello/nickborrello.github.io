@@ -1,47 +1,66 @@
 import React from 'react';
-import { ArrowDown, Github, Mail, MapPin } from 'lucide-react';
 import { CONTACTS, USER_INFO } from '../data';
-import { SystemsDrawing } from './diagrams/SystemsDrawing';
+import { Band } from './Section';
+import { externalLink } from './externalLink';
 
-const heroContacts = CONTACTS.filter(({ platform }) => platform === 'GitHub' || platform === 'Email').reverse();
+const heroContacts = ['GitHub', 'Email'].flatMap((name) =>
+  CONTACTS.filter(({ platform }) => platform === name)
+);
 
-/** Portfolio introduction paired with a traceable example of Nick's engineering work. */
+/** Introduction beside two close-ups of real product screens. */
 export const Hero: React.FC = () => (
-  <section aria-labelledby="intro-name" className="relative bg-nier-beige/75">
-    <div className="mx-auto grid max-w-5xl items-center gap-7 px-5 py-8 sm:px-8 sm:py-12 md:grid-cols-2 lg:gap-12 lg:py-14">
-      <div className="min-w-0">
-        <h1 id="intro-name" className="font-tech font-bold text-[clamp(2.5rem,10.3vw,6rem)] leading-[0.92] tracking-[-0.035em] md:text-[clamp(4rem,9vw,6rem)]">
-          {USER_INFO.name}
+  <section aria-labelledby="intro-name">
+    <Band
+      tone="bg-blue text-white"
+      className="grid items-center gap-10 pt-8 pb-14 md:grid-cols-2 lg:gap-16 lg:pt-16 lg:pb-24"
+    >
+      <div>
+        <h1 id="intro-name" className="display text-[clamp(2.875rem,7.5vw,6.75rem)] leading-[0.98]">
+          {USER_INFO.name.split(' ').map((part) => (
+            <span key={part} className="block">
+              {part}{' '}
+            </span>
+          ))}
         </h1>
-        <p className="mt-3 font-tech text-xl leading-tight font-semibold text-accent sm:text-2xl lg:mt-5">
+        <p className="mt-5 text-[clamp(1.375rem,2.2vw,1.875rem)] leading-tight font-bold">
           {USER_INFO.title}
         </p>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-nier-dark sm:mt-5 sm:text-base">
-          {USER_INFO.summary}
-        </p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 min-[360px]:gap-x-5 sm:mt-7">
-          <a href="#work" className="group inline-flex min-h-11 items-center gap-3 bg-nier-darker px-4 font-tech font-bold text-nier-beige transition-colors hover:bg-nier-panel">
+        <p className="mt-4 max-w-[34em] text-lg">{USER_INFO.summary}</p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a
+            href="#work"
+            className="inline-flex min-h-12 items-center bg-yellow px-6 font-bold text-ink transition-colors hover:bg-white"
+          >
             View work
-            <ArrowDown size={16} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5" />
           </a>
-          {heroContacts.map(({ platform, link }) => {
-            const isGitHub = platform === 'GitHub';
-            const Icon = isGitHub ? Github : Mail;
-            return (
-              <a key={platform} href={link} target={isGitHub ? '_blank' : undefined} rel={isGitHub ? 'noopener noreferrer' : undefined}
-                className="inline-flex min-h-11 items-center gap-1.5 font-tech font-bold underline-offset-4 hover:text-accent hover:underline">
-                <Icon size={15} aria-hidden="true" /> {platform}
-              </a>
-            );
-          })}
+          {heroContacts.map(({ platform, link }) => (
+            <a key={platform} href={link} {...externalLink(link)} className="link inline-flex min-h-12 items-center font-semibold">
+              {platform}
+            </a>
+          ))}
         </div>
-        <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs leading-relaxed text-nier-dark sm:mt-6">
-          <span className="inline-flex items-center gap-1.5"><MapPin size={13} aria-hidden="true" />{USER_INFO.location}</span>
-          <span aria-hidden="true">/</span>
-          <span>{USER_INFO.status}</span>
-        </div>
+        <p className="mt-4 text-base">
+          {USER_INFO.location}. {USER_INFO.status}.
+        </p>
       </div>
-      <SystemsDrawing />
-    </div>
+
+      {/* The right-hand image overlaps the first; padding reserves the overhang. */}
+      <div className="relative pb-[22%]">
+        <img
+          src="/work/baystate-review-list.png"
+          alt="Bay State review list, where imported products are marked unreviewed or reviewed."
+          width={468}
+          height={344}
+          className="w-[86%] shadow-[0_18px_0_rgb(8_14_90/0.35)]"
+        />
+        <img
+          src="/work/laplo-suggested-edit.png"
+          alt="Laplo suggested edit showing the old and new wording with Reject and Accept buttons."
+          width={618}
+          height={642}
+          className="absolute right-0 bottom-0 w-[62%] shadow-[0_14px_0_rgb(8_14_90/0.45)]"
+        />
+      </div>
+    </Band>
   </section>
 );
