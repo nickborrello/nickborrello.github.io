@@ -28,6 +28,9 @@ interface ScrambleTextProps {
  * media query — enabling reduction mid-scramble cancels the RAF loop
  * immediately and shows final text.
  *
+ * Print: the static copy is printed instead of the animated layer, so
+ * saving mid-decode never captures scrambled glyphs.
+ *
  * @example <ScrambleText text="Engineering history" />
  */
 export const ScrambleText: React.FC<ScrambleTextProps> = ({
@@ -138,12 +141,12 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
       <span className="sr-only">{text}</span>
       {/* Invisible copy reserves the final text's exact box so the
           animated layer can't cause layout shifts while decoding. */}
-      <span aria-hidden="true" className="invisible">
+      <span aria-hidden="true" className="invisible print:visible">
         {text}
       </span>
       <span
         aria-hidden="true"
-        className={`absolute inset-0 ${scrambling ? 'glitch-rgb' : ''}`}
+        className={`absolute inset-0 print:hidden ${scrambling ? 'glitch-rgb' : ''}`}
       >
         {display}
       </span>
