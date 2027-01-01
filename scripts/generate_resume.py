@@ -115,7 +115,7 @@ def generate_pdf(output_path):
 
     # --- HEADER ---
     contact_l1 = (
-        'Durham, NC &nbsp;&bull;&nbsp; (508) 617-1586 &nbsp;&bull;&nbsp; '
+        'Durham, NC &nbsp;&bull;&nbsp; '
         '<a href="mailto:nvborrello@gmail.com" color="#4b4845">nvborrello@gmail.com</a>'
     )
     contact_l2 = (
@@ -172,7 +172,7 @@ def generate_pdf(output_path):
     story.append(Spacer(1, 4))
     for label, skills in [
         ("AI &amp; LLMs", "LLM agents, tool calling, MCP (Model Context Protocol), structured outputs, LLM evaluation, model routing, OCR"),
-        ("AI development tools", "Claude Code, OpenCode, custom agent skills, AGENTS.md project rules"),
+        ("AI development tools", "Claude Code, Codex, OpenCode, custom agent skills, AGENTS.md project rules"),
         ("Languages &amp; ML", "TypeScript, Python, SQL, Java, PyTorch, Transformers, computer vision"),
         ("Full stack", "React, Next.js, Node.js, Bun, Hono, PostgreSQL, Supabase, SQLite, Zod, Vercel AI SDK"),
         ("Cloud &amp; infrastructure", "AWS (CDK, serverless), Azure, Azure DevOps, Docker, GitHub Actions, Playwright, Linux"),

@@ -153,7 +153,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       "Structured Outputs",
       "Routing & Fallbacks",
       "LLM Evaluation",
-      "Claude Code",
+      "Claude Code & Codex",
       "Custom Agent Skills",
       "PyTorch",
     ],
