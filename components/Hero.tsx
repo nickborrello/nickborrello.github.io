@@ -47,10 +47,10 @@ export const Hero: React.FC = () => (
       {/* The right-hand image overlaps the first; padding reserves the overhang. */}
       <div className="relative pb-[22%]">
         <img
-          src="/work/baystate-review-list.png"
-          alt="Bay State review list, where imported products are marked unreviewed or reviewed."
-          width={468}
-          height={344}
+          src="/work/baystate-review-batch.png"
+          alt="Bay State Catalog Studio batch list with made-up products, each showing what it still needs before approval."
+          width={1380}
+          height={1014}
           className="w-[86%] shadow-[0_18px_0_rgb(8_14_90/0.35)]"
         />
         <img
