@@ -22,6 +22,7 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     summary: "Building Catalog Studio, the workspace that turns register exports into reviewed online listings, and the AI research behind it.",
     achievements: [
       "Built Catalog Studio with Next.js and Supabase, taking new products from a register export through AI research and human review to a store-ready file.",
+      "Develop with Claude Code day to day, using written project rules, custom skills, and automated test gates to check agent-written code before it merges.",
       "Wrote agent workflows that research products, classify them, and check their images, tying facts to sources and leaving uncertain results for a person to settle.",
       "Earlier, built retail CMS integrations (Bun/Hono, SQLite) and supplier data extraction pipelines (Docker, Playwright, Crawlee), with evaluation harnesses that benchmarked accuracy and latency against verified datasets.",
     ],
@@ -152,6 +153,8 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       "Structured Outputs",
       "Routing & Fallbacks",
       "LLM Evaluation",
+      "Claude Code",
+      "Custom Agent Skills",
       "PyTorch",
     ],
   },

@@ -172,10 +172,10 @@ def generate_pdf(output_path):
     story.append(Spacer(1, 4))
     for label, skills in [
         ("AI &amp; LLMs", "LLM agents, tool calling, MCP (Model Context Protocol), structured outputs, LLM evaluation, model routing, OCR"),
-        ("Languages", "TypeScript, Python, SQL, Java"),
+        ("AI development tools", "Claude Code, OpenCode, custom agent skills, AGENTS.md project rules"),
+        ("Languages &amp; ML", "TypeScript, Python, SQL, Java, PyTorch, Transformers, computer vision"),
         ("Full stack", "React, Next.js, Node.js, Bun, Hono, PostgreSQL, Supabase, SQLite, Zod, Vercel AI SDK"),
         ("Cloud &amp; infrastructure", "AWS (CDK, serverless), Azure, Azure DevOps, Docker, GitHub Actions, Playwright, Linux"),
-        ("Machine learning", "PyTorch, Transformers, computer vision"),
     ]:
         story.append(Paragraph(f"<b>{label}:</b> {skills}", bullet_plain_style))
         story.append(Spacer(1, 2))
@@ -203,6 +203,8 @@ def generate_pdf(output_path):
     story.append(Spacer(1, 2))
     story.append(Paragraph(f'{BULLET}Building Catalog Studio (Next.js, TypeScript, Supabase), which takes new products from a register export through AI research and human review to a store-ready import file.', bullet_style))
     story.append(Spacer(1, 2))
+    story.append(Paragraph(f'{BULLET}Develop with Claude Code day to day, using written project rules, custom skills, and automated test gates to check agent-written code before it merges.', bullet_style))
+    story.append(Spacer(1, 2))
     story.append(Paragraph(f'{BULLET}Wrote agent workflows that research products, classify them, and check their images, tying facts to source pages and leaving uncertain results for a person to settle.', bullet_style))
     story.append(Spacer(1, 2))
     story.append(Paragraph(f'{BULLET}Built a PostgreSQL-backed job worker that validates each listing again before approval, using leases, retries, and checkpoints so interrupted work can resume safely.', bullet_style))
@@ -226,7 +228,7 @@ def generate_pdf(output_path):
     ]))
     story.append(job2_header)
     story.append(Spacer(1, 2))
-    story.append(Paragraph(f'{BULLET}Developed automated test and deployment services using Python, Java, and Docker to standardize driver updates across engineering equipment.', bullet_style))
+    story.append(Paragraph(f'{BULLET}Built test and deployment services with Python, Java, and Docker to standardize driver updates across equipment.', bullet_style))
     story.append(Spacer(1, 2))
     story.append(Paragraph(f'{BULLET}Maintained Azure CI/CD pipelines that built drivers and deployed them to test equipment, replacing manual deployment, along with Node.js automation utilities.', bullet_style))
     story.append(Spacer(1, 6))
@@ -272,7 +274,7 @@ def generate_pdf(output_path):
     ]))
     story.append(proj2_header)
     story.append(Spacer(1, 2))
-    story.append(Paragraph(f'{BULLET}Built an MCP server that lets AI agents retrieve orders, search products, and manage inventory in ShopSite without interacting directly with legacy APIs.', bullet_style))
+    story.append(Paragraph(f'{BULLET}Built an MCP server that lets AI agents retrieve orders, search products, and manage inventory in ShopSite.', bullet_style))
     story.append(Spacer(1, 2))
     story.append(Paragraph(f'{BULLET}Wrapped XML/CGI requests, HMAC-SHA1 authentication, and legacy response formats behind typed, validated tools designed for safe LLM use.', bullet_style))
     story.append(Spacer(1, 6))
@@ -312,7 +314,7 @@ def generate_pdf(output_path):
     ]))
     story.append(proj5_header)
     story.append(Spacer(1, 2))
-    story.append(Paragraph(f'{BULLET}Built authentication and role-based access control for a team-built auction site on AWS, so users could manage only their own listings.', bullet_style))
+    story.append(Paragraph(f'{BULLET}Built login and role-based access control for a team auction site on AWS, limiting users to their own listings.', bullet_style))
     story.append(Spacer(1, 6))
 
     # 5. NEVI Search Tool (Aug 2022 - Dec 2022)
