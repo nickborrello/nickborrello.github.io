@@ -296,10 +296,10 @@ def generate_pdf(output_path):
     story.append(Paragraph(f'{BULLET}Trained PyTorch CNN and Transformer models to recognize 100+ gestures from MediaPipe landmark sequences.', bullet_style))
     story.append(Spacer(1, 6))
 
-    # 4. Axolotl Auctions (Nov 2024)
+    # 4. Axol Auction (Nov 2024)
     proj5_header = Table([
         [
-            Paragraph("<b>Axolotl Auctions</b> &mdash; <i>Serverless Auction Site</i>", item_title_style),
+            Paragraph("<b>Axol Auction</b> &mdash; <i>Serverless Auction Site</i>", item_title_style),
             Paragraph("Nov 2024 &nbsp;|&nbsp; AWS CDK, TypeScript, React, Node.js", item_subtitle_style)
         ]
     ], colWidths=[240, 316])
