@@ -97,7 +97,7 @@ def generate_pdf(output_path):
         parent=styles['Normal'],
         fontName='Helvetica',
         fontSize=9.75,
-        leading=13,
+        leading=12.5,
         textColor=INK_DARKER,
         leftIndent=9,
         firstLineIndent=-9,
@@ -174,7 +174,7 @@ def generate_pdf(output_path):
         ("AI &amp; LLMs", "LLM agents, tool calling, MCP (Model Context Protocol), structured outputs, RAG, evaluation, model routing, OCR"),
         ("Languages", "TypeScript, Python, SQL, Java"),
         ("Full stack", "React, Next.js, Node.js, Bun, Hono, PostgreSQL, Supabase, SQLite, Zod, Vercel AI SDK"),
-        ("Cloud &amp; infrastructure", "AWS, Azure, Google Cloud, Docker, GitHub Actions, Azure DevOps, Playwright, Linux"),
+        ("Cloud &amp; infrastructure", "AWS (CDK, serverless), Azure, Azure DevOps, Docker, GitHub Actions, Playwright, Linux"),
         ("Machine learning", "PyTorch, Transformers, computer vision"),
     ]:
         story.append(Paragraph(f"<b>{label}:</b> {skills}", bullet_plain_style))
@@ -228,7 +228,7 @@ def generate_pdf(output_path):
     story.append(Spacer(1, 2))
     story.append(Paragraph(f'{BULLET}Developed automated test and deployment services using Python, Java, and Docker to standardize driver updates across engineering equipment.', bullet_style))
     story.append(Spacer(1, 2))
-    story.append(Paragraph(f'{BULLET}Maintained Azure DevOps CI/CD pipelines and Node.js automation utilities, replacing manual deployment processes.', bullet_style))
+    story.append(Paragraph(f'{BULLET}Maintained Azure CI/CD pipelines that built drivers and deployed them to test equipment, replacing manual deployment, along with Node.js automation utilities.', bullet_style))
     story.append(Spacer(1, 6))
 
     # --- 3. SELECTED PROJECTS ---
@@ -293,10 +293,29 @@ def generate_pdf(output_path):
     ]))
     story.append(proj3_header)
     story.append(Spacer(1, 2))
-    story.append(Paragraph(f'{BULLET}Trained CNN and Transformer models in PyTorch to recognize 100+ gestures, with parallelized preprocessing of MediaPipe landmark sequences.', bullet_style))
+    story.append(Paragraph(f'{BULLET}Trained PyTorch CNN and Transformer models to recognize 100+ gestures from MediaPipe landmark sequences.', bullet_style))
     story.append(Spacer(1, 6))
 
-    # 4. NEVI Search Tool (Aug 2022 - Dec 2022)
+    # 4. Axolotl Auctions (Nov 2024)
+    proj5_header = Table([
+        [
+            Paragraph("<b>Axolotl Auctions</b> &mdash; <i>Serverless Auction Site</i>", item_title_style),
+            Paragraph("Nov 2024 &nbsp;|&nbsp; AWS CDK, TypeScript, React, Node.js", item_subtitle_style)
+        ]
+    ], colWidths=[240, 316])
+    proj5_header.setStyle(TableStyle([
+        ('VALIGN', (0,0), (-1,-1), 'BOTTOM'),
+        ('LEFTPADDING', (0,0), (-1,-1), 0),
+        ('RIGHTPADDING', (0,0), (-1,-1), 0),
+        ('TOPPADDING', (0,0), (-1,-1), 0),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 0.5),
+    ]))
+    story.append(proj5_header)
+    story.append(Spacer(1, 2))
+    story.append(Paragraph(f'{BULLET}Built a serverless auction site for a WPI design course, hosted on AWS with its infrastructure defined in code (CDK).', bullet_style))
+    story.append(Spacer(1, 6))
+
+    # 5. NEVI Search Tool (Aug 2022 - Dec 2022)
     proj4_header = Table([
         [
             Paragraph("<b>NEVI Search Tool</b> &mdash; <i>Policy Document Intelligence</i>", item_title_style),
@@ -312,7 +331,7 @@ def generate_pdf(output_path):
     ]))
     story.append(proj4_header)
     story.append(Spacer(1, 2))
-    story.append(Paragraph(f'{BULLET}Built a document search tool with keyword, fuzzy, and term-group matching to help analysts find policy evidence in long state plans.', bullet_style))
+    story.append(Paragraph(f'{BULLET}Built keyword, fuzzy, and term-group search to help analysts find policy evidence in long state plans.', bullet_style))
     story.append(Spacer(1, 6))
 
     # --- 4. EDUCATION ---

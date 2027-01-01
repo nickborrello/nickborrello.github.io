@@ -37,7 +37,7 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     summary: "Built automated test and deployment tooling for semiconductor test infrastructure.",
     achievements: [
       "Developed automated test and deployment services using Python, Java, and Docker to standardize driver updates across engineering equipment.",
-      "Maintained Azure DevOps CI/CD pipelines and Node.js automation utilities, replacing manual deployment processes.",
+      "Maintained Azure CI/CD pipelines that built drivers and deployed them to test equipment, replacing manual deployment, along with Node.js automation utilities.",
     ],
     skills: ["Python", "Java", "Docker", "Azure DevOps", "CI/CD", "Node.js"],
   },
@@ -123,6 +123,14 @@ export const PROJECTS: ProjectItem[] = [
     endDate: "05-2025",
   },
   {
+    id: "p-axolotl",
+    title: "Axolotl Auctions",
+    summary: "Serverless auction site built for a WPI design course and hosted on AWS, with its infrastructure defined in code using AWS CDK.",
+    tech: ["AWS CDK", "TypeScript", "React", "Node.js"],
+    startDate: "11-2024",
+    endDate: "11-2024",
+  },
+  {
     id: "p-nevi",
     title: "NEVI Search Tool",
     summary: "NLP-assisted document search for locating policy evidence across lengthy state NEVI plans using spaCy and keyword/fuzzy matching.",
@@ -172,7 +180,6 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       "Supabase",
       "AWS",
       "Azure",
-      "Google Cloud",
       "Docker",
       "Playwright",
       "Azure DevOps",
