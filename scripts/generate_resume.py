@@ -312,7 +312,7 @@ def generate_pdf(output_path):
     ]))
     story.append(proj5_header)
     story.append(Spacer(1, 2))
-    story.append(Paragraph(f'{BULLET}Built a serverless auction site with a team for a WPI design course, hosted on AWS and defined in code with CDK.', bullet_style))
+    story.append(Paragraph(f'{BULLET}Built authentication and role-based access control for a team-built auction site on AWS, so users could manage only their own listings.', bullet_style))
     story.append(Spacer(1, 6))
 
     # 5. NEVI Search Tool (Aug 2022 - Dec 2022)

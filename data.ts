@@ -125,8 +125,8 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "p-axolotl",
     title: "Axolotl Auctions",
-    summary: "Serverless auction site built with a team for a WPI design course and hosted on AWS, with its infrastructure defined in code using AWS CDK.",
-    tech: ["AWS CDK", "TypeScript", "React", "Node.js"],
+    summary: "Serverless auction site on AWS, built with a team for a WPI design course. I built the authentication and role-based access control, so users could manage only their own listings.",
+    tech: ["AWS CDK", "TypeScript", "React", "Node.js", "RBAC"],
     startDate: "11-2024",
     endDate: "11-2024",
   },
