@@ -125,7 +125,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "p-axolotl",
     title: "Axolotl Auctions",
-    summary: "Serverless auction site built for a WPI design course and hosted on AWS, with its infrastructure defined in code using AWS CDK.",
+    summary: "Serverless auction site built with a team for a WPI design course and hosted on AWS, with its infrastructure defined in code using AWS CDK.",
     tech: ["AWS CDK", "TypeScript", "React", "Node.js"],
     startDate: "11-2024",
     endDate: "11-2024",
@@ -151,7 +151,6 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       "Tool Calling & Bounds",
       "Structured Outputs",
       "Routing & Fallbacks",
-      "RAG & Embeddings",
       "LLM Evaluation",
       "PyTorch",
     ],

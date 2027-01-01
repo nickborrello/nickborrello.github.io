@@ -171,7 +171,7 @@ def generate_pdf(output_path):
     story.append(make_section_header("Skills"))
     story.append(Spacer(1, 4))
     for label, skills in [
-        ("AI &amp; LLMs", "LLM agents, tool calling, MCP (Model Context Protocol), structured outputs, RAG, evaluation, model routing, OCR"),
+        ("AI &amp; LLMs", "LLM agents, tool calling, MCP (Model Context Protocol), structured outputs, LLM evaluation, model routing, OCR"),
         ("Languages", "TypeScript, Python, SQL, Java"),
         ("Full stack", "React, Next.js, Node.js, Bun, Hono, PostgreSQL, Supabase, SQLite, Zod, Vercel AI SDK"),
         ("Cloud &amp; infrastructure", "AWS (CDK, serverless), Azure, Azure DevOps, Docker, GitHub Actions, Playwright, Linux"),
@@ -312,7 +312,7 @@ def generate_pdf(output_path):
     ]))
     story.append(proj5_header)
     story.append(Spacer(1, 2))
-    story.append(Paragraph(f'{BULLET}Built a serverless auction site for a WPI design course, hosted on AWS with its infrastructure defined in code (CDK).', bullet_style))
+    story.append(Paragraph(f'{BULLET}Built a serverless auction site with a team for a WPI design course, hosted on AWS and defined in code with CDK.', bullet_style))
     story.append(Spacer(1, 6))
 
     # 5. NEVI Search Tool (Aug 2022 - Dec 2022)
