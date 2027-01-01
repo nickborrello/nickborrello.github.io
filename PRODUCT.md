@@ -10,7 +10,7 @@ web
 Technical recruiters, hiring managers, and engineering peers looking for a clear, confident showcase of Nick Borrello's engineering skills, systems, and background.
 
 ## Product Purpose
-A personal engineering portfolio for Nicholas Borrello — AI & Software Engineer — where visitors immediately understand who he is, what systems he builds, 3 featured visual case studies (Bay State AI Data Pipeline, Laplo, ShopSite MCP Server), clean engineering history, a static technical capabilities matrix, and direct contact.
+A personal engineering portfolio for Nicholas Borrello — AI & Software Engineer — where visitors immediately understand who he is, what systems he builds, 3 featured visual case studies (Bay State Catalog Studio, Laplo, ShopSite MCP Server), clean engineering history, a static technical capabilities matrix, and direct contact.
 
 ## Positioning
 A scrollable, recruiter-first engineering portfolio built from bold full-width colour fields and real product screens, while keeping the engineering work straightforward and confident. No defensive meta-language, no pseudo-metric proof strips, and no unnecessary interaction layers.
@@ -19,10 +19,10 @@ A scrollable, recruiter-first engineering portfolio built from bold full-width c
 Web browsers across desktop and mobile viewports. Designed for 30-second recruiter skims as well as in-depth technical inspection by engineering leads.
 
 ## Capabilities and Constraints
-- **Document Portfolio IA**: Hero (identity + 3 CTAs) → Featured Case Studies (Bay State AI Data Pipeline, Laplo, ShopSite MCP Server) → Experience (employment + education) → Technical Skills (static categorized matrix) → About & Contact.
+- **Document Portfolio IA**: Hero (identity + 3 CTAs) → Featured Case Studies (Bay State Catalog Studio, Laplo, ShopSite MCP Server) → Experience (employment + education) → Technical Skills (static categorized matrix) → About & Contact.
 - **Styling**: Full-width colour fields, one per featured project, with large Archivo headings. See `DESIGN.md`.
 - **Tech Stack**: React 19, TypeScript, Vite, Tailwind CSS.
-- **Data Architecture**: Clean static data in `data.ts` / `types.ts` with separate work experience, education, skills, and project models; live screenshot of Laplo in `public/work/`.
+- **Data Architecture**: Clean static data in `data.ts` / `types.ts` with separate work experience, education, skills, and project models; screenshots of Laplo and Catalog Studio (made-up products only) in `public/work/`.
 
 ## Brand Commitments
 - **Name**: Nicholas Borrello

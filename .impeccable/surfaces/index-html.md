@@ -16,8 +16,8 @@ Single-page portfolio (index.html). Mode: **Experience** — the work itself lea
 - Action: click View Work / open GitHub / email / view resume — the contact path must be reachable from the first viewport and repeated at the close.
 
 ## Proof & content
-- Hero: name, role, and actions beside two close-ups of real product screens (Bay State review list, Laplo suggested edit).
-- Three visual case studies: Laplo (live screenshot of the example workspace at laplo.app in public/work/), Bay State AI Data Pipeline (authored mock-data onboarding console — pipeline is private), ShopSite-MCP (authored MCP architecture diagram — repo private).
+- Hero: name, role, and actions beside two close-ups of real product screens (Bay State Catalog Studio batch list, Laplo suggested edit).
+- Three visual case studies: Laplo (live screenshot of the example workspace at laplo.app in public/work/), Bay State Catalog Studio (screenshot of the real app with made-up products — repo private), ShopSite-MCP (authored MCP architecture diagram — repo private).
 - Experience timeline (employment: Bay State, Atlas, Allegro; education: WPI MS separately).
 - Skills in three plain lists; no tiers.
 - Dead URLs omitted (ShopSite-MCP repo, bay-state-app.vercel.app, ai-pdf-search, AxolotlAuctions, 7Factor). Resume CTA resolves to the generated /resume.pdf.
