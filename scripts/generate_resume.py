@@ -174,7 +174,8 @@ def generate_pdf(output_path):
         ("AI &amp; LLMs", "LLM agents, tool calling, MCP (Model Context Protocol), structured outputs, RAG, evaluation, model routing, OCR"),
         ("Languages", "TypeScript, Python, SQL, Java"),
         ("Full stack", "React, Next.js, Node.js, Bun, Hono, PostgreSQL, Supabase, SQLite, Zod, Vercel AI SDK"),
-        ("ML &amp; infrastructure", "PyTorch, Transformers, computer vision, Docker, Playwright, GitHub Actions, Azure DevOps, Linux"),
+        ("Cloud &amp; infrastructure", "AWS, Azure, Google Cloud, Docker, GitHub Actions, Azure DevOps, Playwright, Linux"),
+        ("Machine learning", "PyTorch, Transformers, computer vision"),
     ]:
         story.append(Paragraph(f"<b>{label}:</b> {skills}", bullet_plain_style))
         story.append(Spacer(1, 2))
