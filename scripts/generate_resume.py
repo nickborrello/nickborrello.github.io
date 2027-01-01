@@ -140,7 +140,7 @@ def generate_pdf(output_path):
         ('LINEBELOW', (0,2), (-1,2), 1.5, LINE_DARK),
     ]))
     story.append(header_table)
-    story.append(Spacer(1, 9))
+    story.append(Spacer(1, 6))
 
     def make_section_header(title):
         header_table = Table(
@@ -165,7 +165,7 @@ def generate_pdf(output_path):
         "AI and software engineer with an M.S. in Computer Science who builds LLM agents and the full-stack products around them. "
         "Focused on grounded output, evaluation, and human review, using TypeScript, Python, and PostgreSQL.",
         bullet_plain_style))
-    story.append(Spacer(1, 9))
+    story.append(Spacer(1, 6))
 
     # --- 1. SKILLS ---
     story.append(make_section_header("Skills"))
@@ -179,7 +179,7 @@ def generate_pdf(output_path):
     ]:
         story.append(Paragraph(f"<b>{label}:</b> {skills}", bullet_plain_style))
         story.append(Spacer(1, 2))
-    story.append(Spacer(1, 9))
+    story.append(Spacer(1, 6))
 
     # --- 2. EXPERIENCE ---
     story.append(make_section_header("Experience"))
@@ -208,7 +208,7 @@ def generate_pdf(output_path):
     story.append(Paragraph(f'{BULLET}Built a PostgreSQL-backed job worker that validates each listing again before approval, using leases, retries, and checkpoints so interrupted work can resume safely.', bullet_style))
     story.append(Spacer(1, 2))
     story.append(Paragraph(f'{BULLET}Previously built an AI pipeline for vendor PDFs, images, and spreadsheets with OCR, 25 bounded agent tools, and model routing and fallback, testing changes against verified datasets before rollout.', bullet_style))
-    story.append(Spacer(1, 7))
+    story.append(Spacer(1, 6))
 
     # Allegro MicroSystems
     job2_header = Table([
@@ -229,7 +229,7 @@ def generate_pdf(output_path):
     story.append(Paragraph(f'{BULLET}Developed automated test and deployment services using Python, Java, and Docker to standardize driver updates across engineering equipment.', bullet_style))
     story.append(Spacer(1, 2))
     story.append(Paragraph(f'{BULLET}Maintained Azure DevOps CI/CD pipelines and Node.js automation utilities, replacing manual deployment processes.', bullet_style))
-    story.append(Spacer(1, 9))
+    story.append(Spacer(1, 6))
 
     # --- 3. SELECTED PROJECTS ---
     story.append(make_section_header("Selected Projects"))
@@ -254,7 +254,7 @@ def generate_pdf(output_path):
     story.append(Paragraph(f'{BULLET}Built a workspace that tailors a separate resume copy to each job posting, showing every AI edit as a diff the user accepts or rejects before exporting a PDF.', bullet_style))
     story.append(Spacer(1, 2))
     story.append(Paragraph(f"{BULLET}Added server-side grounding checks that drop edits introducing numbers or technologies the user's material doesn't support, plus usage metering that doesn't charge for failed AI requests.", bullet_style))
-    story.append(Spacer(1, 7))
+    story.append(Spacer(1, 6))
 
     # 2. ShopSite MCP Server (Jan 2026)
     proj2_header = Table([
@@ -275,7 +275,7 @@ def generate_pdf(output_path):
     story.append(Paragraph(f'{BULLET}Built an MCP server that lets AI agents retrieve orders, search products, and manage inventory in ShopSite without interacting directly with legacy APIs.', bullet_style))
     story.append(Spacer(1, 2))
     story.append(Paragraph(f'{BULLET}Wrapped XML/CGI requests, HMAC-SHA1 authentication, and legacy response formats behind typed, validated tools designed for safe LLM use.', bullet_style))
-    story.append(Spacer(1, 7))
+    story.append(Spacer(1, 6))
 
     # 3. ASL Gesture Recognition (Jan 2025 - May 2025)
     proj3_header = Table([
@@ -294,7 +294,7 @@ def generate_pdf(output_path):
     story.append(proj3_header)
     story.append(Spacer(1, 2))
     story.append(Paragraph(f'{BULLET}Trained CNN and Transformer models in PyTorch to recognize 100+ gestures, with parallelized preprocessing of MediaPipe landmark sequences.', bullet_style))
-    story.append(Spacer(1, 7))
+    story.append(Spacer(1, 6))
 
     # 4. NEVI Search Tool (Aug 2022 - Dec 2022)
     proj4_header = Table([
@@ -313,7 +313,7 @@ def generate_pdf(output_path):
     story.append(proj4_header)
     story.append(Spacer(1, 2))
     story.append(Paragraph(f'{BULLET}Built a document search tool with keyword, fuzzy, and term-group matching to help analysts find policy evidence in long state plans.', bullet_style))
-    story.append(Spacer(1, 9))
+    story.append(Spacer(1, 6))
 
     # --- 4. EDUCATION ---
     story.append(make_section_header("Education"))
